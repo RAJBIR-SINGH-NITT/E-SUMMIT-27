@@ -1,0 +1,76 @@
+/* ------------------------------------------------------------------
+   Everything you will want to edit lives in this file.
+   Save it, refresh the page, done. No build step.
+------------------------------------------------------------------- */
+window.SITE = {
+
+  event: {
+    // TODO: put the confirmed dates here, then set tentative to false.
+    // Last year's summit was listed for 6 March, so this holds the same weekend.
+    start: '2027-03-05T09:00:00+05:30',
+    end:   '2027-03-07T18:00:00+05:30',
+    tentative: true,
+    // Paste the registration link when it opens. Until then the main
+    // button sends people to Instagram.
+    registerUrl: ''
+  },
+
+  // Listed smallest to largest. The flight path is drawn through them.
+  reach: [
+    { value: 6,      suffix: '',  label: 'competitions at E-Summit ’26',
+      note: 'Pitch Storm, Escape VC, Founders War Room, AI Bubble, Brand Forge and the Structural Resilience Challenge' },
+    { value: 1000,   suffix: '+', label: 'participants at E-Summit ’25', note: '' },
+    { value: 1050,   suffix: '',  label: 'registrations for E-Summit ’26', note: 'on Unstop' },
+    { value: 141739, suffix: '',  label: 'impressions for E-Summit ’26', note: 'on Unstop' }
+  ],
+
+  speakers: [
+    { name: 'Satya Chakravarthy',     role: 'Co-founder, Agnikul Cosmos',                year: '2022–23' },
+    { name: 'Yashish Dahiya',         role: 'Co-founder, Policybazaar',                  year: '2024' },
+    { name: 'Ravi Garikipati',        role: 'Former CTO, Flipkart',                      year: '2020' },
+    { name: 'Shikhar Goel',           role: 'CTO, GeeksforGeeks',                        year: '2022–23' },
+    { name: 'Apoorv Bajaj',           role: 'Executive President, Bajaj Corporation',    year: '2020' },
+    { name: 'Vivek Atray',            role: 'Ex-IAS officer, author and TEDx speaker',   year: '2020' },
+    { name: 'Sandeep Das',            role: 'Consultant and bestselling business author', year: '2022–23' },
+    { name: 'Pratik Shah',            role: 'CEO, Specsmakers',                          year: '2022–23' },
+    { name: 'Navneet Misra',          role: 'Serial entrepreneur, NIT Trichy class of 2007', year: '2024' },
+    { name: 'Srinivasan Sundarrajan', role: 'Former Director, NIT Trichy',               year: '2020, 2024' }
+  ],
+
+  // Add  logo: 'assets/sponsors/name.svg'  to any of these to show a logo in the list.
+  sponsors: [
+    { name: 'Good Gum',              what: 'Sponsored the case competition, 2024' },
+    { name: 'CEDI, NIT Trichy',      what: 'Co-sponsored E-Summit ’17' },
+    { name: 'Tezos',                 what: 'Blockchain and Web3 workshop, 2022–23' },
+    { name: 'YBlockchain',           what: 'Blockchain and Web3 workshop, 2022–23' },
+    { name: 'Beej Network',          what: 'Startup fundraising workshop, 2022–23' },
+    { name: 'Netcon Technologies',   what: 'Case-study workshop, 2020' },
+    { name: 'Omidyar Network India', what: 'Pitchers hackathon partner, 2022–23' },
+    { name: 'CampusFund',            what: 'Pitchers hackathon partner, 2022–23' },
+    { name: 'iCreate',               what: 'Pitchers hackathon partner, 2022–23' },
+    { name: '10KSI',                 what: 'Pitchers hackathon partner, 2022–23' },
+    { name: 'RECAL',                 what: 'Co-organised E-Summit ’18' },
+    { name: 'SCIENT',                what: 'Co-organised E-Summit, 2022–23' }
+  ],
+
+  // Drop event photos into assets/photos and change src to the file name,
+  // e.g. 'assets/photos/inauguration.jpg'. Set photosAreReal to true
+  // once they are all real, and the small note under the strip goes away.
+  photosAreReal: false,
+  photos: [
+    { src: 'assets/photos/talk.svg',     caption: 'Guest lectures' },
+    { src: 'assets/photos/pitch.svg',    caption: 'Breakthrough, the startup pitchfest' },
+    { src: 'assets/photos/hack.svg',     caption: 'Pitchers, the 36-hour hackathon' },
+    { src: 'assets/photos/workshop.svg', caption: 'Workshops' },
+    { src: 'assets/photos/crowd.svg',    caption: 'Opening day' }
+  ],
+
+  // count: leave '' to show the link without a number.
+  social: [
+    { name: 'Instagram', handle: '@ecellnitt',       count: '4,356',   unit: 'followers', url: 'https://www.instagram.com/ecellnitt/' },
+    { name: 'LinkedIn',  handle: 'ecellnitt',        count: '4,682',   unit: 'followers', url: 'https://www.linkedin.com/company/ecellnitt/' },
+    { name: 'Facebook',  handle: 'ecell.nit.trichy', count: '10,000+', unit: 'followers', url: 'https://www.facebook.com/ecell.nit.trichy/' },
+    { name: 'X',         handle: '@ecell_nitt',      count: '1,665',   unit: 'followers', url: 'https://twitter.com/ecell_nitt' },
+    { name: 'YouTube',   handle: '@ECellNITTrichy',  count: '',        unit: '',          url: 'https://www.youtube.com/@ECellNITTrichy' }
+  ]
+};

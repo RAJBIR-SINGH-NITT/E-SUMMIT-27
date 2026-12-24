@@ -1,0 +1,32 @@
+# E-Summit ’27, NIT Trichy
+
+Landing page for E-Summit ’27, run by E-Cell NIT Trichy. Plain HTML, CSS and JavaScript: no build step, no npm install.
+
+## Run it
+Double-click `index.html`. Or, for a local server: `python -m http.server 8000`, then open http://localhost:8000
+
+## Edit the content
+Almost everything is in **`js/content.js`**: dates, registration link, numbers, speakers, sponsors, photos and social counts. Change it, save, refresh. The E-Cell introduction is in `index.html`.
+
+Before going live:
+- [ ] Confirm the dates in `event`, then set `tentative: false`
+- [ ] Add `registerUrl` when registration opens (every main button switches over by itself)
+- [ ] Put event photos in `assets/photos/`, update each `src`, set `photosAreReal: true`
+- [ ] Check speakers, sponsors and follower counts with E-Cell
+- [ ] In `index.html`, make `og:image` a full link (`https://your-domain/assets/og.png`) so previews work on WhatsApp and LinkedIn
+
+## Put it online
+GitHub: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
+
+## What is where
+| Path | What it does |
+| --- | --- |
+| `js/content.js` | All editable content |
+| `js/main.js` | Countdown, scroll motion, menu |
+| `js/launch.js` | The 3D rocket and smoke |
+| `css/style.css` | All styling |
+| `assets/` | Logo (redrawn as SVG), photos, share image |
+| `vendor/` | GSAP 3.15, ScrollTrigger, Lenis 1.3, Three.js r159 |
+
+People who ask their device for less motion get a still version, and so does any browser without WebGL.
+Fonts: Anybody and Hanken Grotesk, both under the SIL Open Font License.
