@@ -4,7 +4,7 @@
   const $ = (q, r = document) => r.querySelector(q);
   const $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const say = t => esc(t).replace(/E-(Summit|Cell)( ’\d\d)?/g, '<span class="nb">$&</span>');   // keep the names on one line
+  const say = t => esc(t).replace(/E-(Summit|Cell)( ’\d\d)?|\d{4}–\d\d/g, '<span class="nb">$&</span>');   // keep the names on one line
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const indian = n => Math.round(n).toLocaleString('en-IN');
 
@@ -17,14 +17,14 @@
   const initials = n => n.split(' ').map(w => w[0]).join('');
   $('#stars').innerHTML = S.speakers.filter(p => p.featured).map(p =>
     `<li><svg viewBox="92 14 190 282" ${p.photo ? `role="img" aria-label="${esc(p.name)}"` : 'aria-hidden="true"'}><path d="${sil}"/>${p.photo
-      ? `<image href="${esc(p.photo)}" x="96" y="20" width="182" height="216" preserveAspectRatio="xMidYMin slice" clip-path="url(#glass)"/><path class="edge" d="${sil}"/>`
+      ? `<image href="${esc(p.photo)}" x="96" y="46" width="182" height="190" preserveAspectRatio="xMidYMin slice" clip-path="url(#glass)"/><path class="edge" d="${sil}"/>`
       : `<text x="187" y="156" text-anchor="middle">${esc(initials(p.name))}</text>`}<path d="${base}"/></svg><b>${esc(p.name)}</b><p>${say(p.role)}<small>E-Summit ${esc(p.year)}</small></p></li>`).join('');
 
   $('#people').innerHTML = S.speakers.filter(p => !p.featured).map(p =>
     `<li><b>${esc(p.name)}</b><p>${say(p.role)}<small>E-Summit ${esc(p.year)}</small></p></li>`).join('');
 
   $('#backers').innerHTML = S.sponsors.map(s =>
-    `<li>${s.logo ? `<img src="${esc(s.logo)}" alt="">` : ''}<b>${esc(s.name)}</b><span>${say(s.what)}</span></li>`).join('');
+    `<li><div class="tile${s.logo ? '' : ' plain'}"${s.tile ? ` style="background:${esc(s.tile)};border-color:${esc(s.tile)}"` : ''}>${s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.name)} logo" loading="lazy">` : `<span aria-hidden="true">${esc(s.name)}</span>`}</div><b>${esc(s.name)}</b><p>${say(s.what)}</p></li>`).join('');
 
   const third = Math.ceil(S.sponsors.length / 3);
   $('#rings').innerHTML = [0, 1, 2].map(i => {

@@ -27,10 +27,10 @@ window.SITE = {
   // photo: 'assets/speakers/yashish-dahiya.jpg'. A portrait with the face near the
   // top works best. While it is empty, the bulb shows their initials.
   speakers: [
-    { name: 'Yashish Dahiya',         role: 'Co-founder, Policybazaar',                  year: '2024', featured: true, photo: '' },
-    { name: 'Satya Chakravarthy',     role: 'Co-founder, Agnikul Cosmos',                year: '2022–23', featured: true, photo: '' },
-    { name: 'Ravi Garikipati',        role: 'Former CTO, Flipkart',                      year: '2020', featured: true, photo: '' },
-    { name: 'Shikhar Goel',           role: 'CTO, GeeksforGeeks',                        year: '2022–23', featured: true, photo: '' },
+    { name: 'Yashish Dahiya',         role: 'Co-founder, Policybazaar',                  year: '2024', featured: true, photo: 'assets/speakers/yashish-dahiya.jpg' },
+    { name: 'Satya Chakravarthy',     role: 'Co-founder, Agnikul Cosmos',                year: '2022–23', featured: true, photo: 'assets/speakers/satya-chakravarthy.jpg' },
+    { name: 'Ravi Garikipati',        role: 'Former CTO, Flipkart',                      year: '2020', featured: true, photo: 'assets/speakers/ravi-garikipati.jpg' },
+    { name: 'Shikhar Goel',           role: 'CTO, GeeksforGeeks',                        year: '2022–23', featured: true, photo: 'assets/speakers/shikhar-goel.jpg' },
     { name: 'Apoorv Bajaj',           role: 'Executive President, Bajaj Corporation',    year: '2020' },
     { name: 'Vivek Atray',            role: 'Ex-IAS officer, author and TEDx speaker',   year: '2020' },
     { name: 'Sandeep Das',            role: 'Consultant and bestselling business author', year: '2022–23' },
@@ -39,20 +39,21 @@ window.SITE = {
     { name: 'Srinivasan Sundarrajan', role: 'Former Director, NIT Trichy',               year: '2020, 2024' }
   ],
 
-  // Add  logo: 'assets/sponsors/name.svg'  to any of these to show a logo in the list.
+  // logo: put the file in assets/sponsors. tile: the colour behind it, for logos
+  // that are not made for a white background. With no logo, the name is shown instead.
   sponsors: [
-    { name: 'Good Gum',              what: 'Sponsored the case competition, 2024' },
-    { name: 'CEDI, NIT Trichy',      what: 'Co-sponsored E-Summit ’17' },
-    { name: 'Tezos',                 what: 'Blockchain and Web3 workshop, 2022–23' },
-    { name: 'YBlockchain',           what: 'Blockchain and Web3 workshop, 2022–23' },
-    { name: 'Beej Network',          what: 'Startup fundraising workshop, 2022–23' },
-    { name: 'Netcon Technologies',   what: 'Case-study workshop, 2020' },
-    { name: 'Omidyar Network India', what: 'Pitchers hackathon partner, 2022–23' },
-    { name: 'CampusFund',            what: 'Pitchers hackathon partner, 2022–23' },
-    { name: 'iCreate',               what: 'Pitchers hackathon partner, 2022–23' },
-    { name: '10KSI',                 what: 'Pitchers hackathon partner, 2022–23' },
-    { name: 'RECAL',                 what: 'Co-organised E-Summit ’18' },
-    { name: 'SCIENT',                what: 'Co-organised E-Summit, 2022–23' }
+    { name: 'Gud Gum',               what: 'Sponsored the case competition, 2024',        logo: 'assets/sponsors/gud-gum.png', tile: '#01ac51' },
+    { name: 'CEDI, NIT Trichy',      what: 'Co-sponsored E-Summit ’17',                   logo: 'assets/sponsors/cedi.png' },
+    { name: 'Tezos',                 what: 'Blockchain and Web3 workshop, 2022–23',       logo: 'assets/sponsors/tezos.png', tile: '#4331f7' },
+    { name: 'Campus Fund',           what: 'Pitchers hackathon partner, 2022–23',         logo: 'assets/sponsors/campus-fund.png' },
+    { name: 'iCreate',               what: 'Pitchers hackathon partner, 2022–23',         logo: 'assets/sponsors/icreate.png' },
+    { name: 'SCIEnT, NIT Trichy',    what: 'Co-organised E-Summit, 2022–23',              logo: 'assets/sponsors/scient.png', tile: '#1a1a1a' },
+    { name: 'RECAL',                 what: 'Co-organised E-Summit ’18',                   logo: 'assets/sponsors/recal.png' },
+    { name: 'Omidyar Network India', what: 'Pitchers hackathon partner, 2022–23',         logo: '' },
+    { name: 'Beej Network',          what: 'Startup fundraising workshop, 2022–23',       logo: '' },
+    { name: 'Netcon Technologies',   what: 'Case-study workshop, 2020',                   logo: '' },
+    { name: 'YBlockchain',           what: 'Blockchain and Web3 workshop, 2022–23',       logo: '' },
+    { name: '10KSI',                 what: 'Pitchers hackathon partner, 2022–23',         logo: '' }
   ],
 
   // Drop event photos into assets/photos and change src to the file name,

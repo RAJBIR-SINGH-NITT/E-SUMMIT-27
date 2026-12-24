@@ -93,7 +93,7 @@ main>section:not(.hero){position:relative;padding:var(--gap) var(--pad)}
 #stats li:nth-child(2){grid-area:2/4/3/9;margin-top:clamp(60px,8.5vw,140px);--s:clamp(68px,9vw,150px)}
 #stats li:nth-child(3){grid-area:2/9/3/13;--s:clamp(68px,9vw,150px)}
 #stats li:nth-child(4){grid-area:1/5/2/13;--s:clamp(84px,19vw,330px);justify-self:end}
-#stats span.nb,#backers span.nb{display:inline;margin:0}
+#stats span.nb{display:inline;margin:0}
 .dot{position:absolute;left:0;top:0;width:16px;height:16px}
 #stats li:nth-child(4) .dot{left:auto;right:calc(var(--pad)*-.55);top:62%}
 
@@ -121,10 +121,13 @@ main>section:not(.hero){position:relative;padding:var(--gap) var(--pad)}
 .ring div{display:flex;flex:none;gap:.7em;white-space:nowrap;font:900 clamp(38px,5.6vw,96px)/1 var(--display);font-stretch:72%;letter-spacing:-.02em;color:#fff;will-change:transform;padding-left:60px}
 .ring span{flex:none}
 .ring span:nth-child(even){color:var(--yellow)}
-#backers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(24px,4vw,64px);margin-top:clamp(40px,4.5vw,72px)}
-#backers b{display:block;font-size:clamp(19px,1.5vw,23px);line-height:1.2}
-#backers span{display:block;line-height:1.35;margin-top:3px}
-#backers img{height:44px;width:auto;max-width:100%;display:block;margin-bottom:8px}
+#backers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(16px,2vw,32px);margin-top:clamp(40px,4.5vw,72px)}
+.tile{position:relative;aspect-ratio:3/2;display:grid;place-items:center;border:3px solid #000;margin-bottom:14px;background:#fff}
+.tile img{position:absolute;inset:12% 14%;width:72%;height:76%;object-fit:contain}
+.tile.plain{background:#000;color:var(--yellow);padding:8%}
+.tile span{font:900 clamp(21px,2.3vw,40px)/.98 var(--display);font-stretch:74%;text-align:center}
+#backers b{display:block;font-size:clamp(18px,1.4vw,22px);line-height:1.2}
+#backers p{line-height:1.35;margin-top:3px}
 .ask{margin-top:clamp(40px,4.5vw,72px);font-size:clamp(20px,1.9vw,30px);font-weight:600}
 
 /* Moments */
@@ -170,9 +173,10 @@ footer a{padding:12px 0}
   .burger{display:block}
   .cols{grid-template-columns:minmax(0,1fr)}
   .social{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #backers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #backers{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:760px){
+  #backers{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stars{grid-template-columns:repeat(2,minmax(0,1fr))}
   .title{bottom:auto;top:clamp(96px,62svh - 280px,290px);font-size:min(24.6vw,20svh);font-stretch:54%}
   .word{position:relative;justify-content:flex-start}
@@ -206,7 +210,8 @@ footer a{padding:12px 0}
   .pitch p,.when{display:none}
 }
 @media (max-width:520px){
-  #backers{grid-template-columns:minmax(0,1fr);gap:18px}
+  #backers{gap:26px 14px}
+  #backers p{font-size:16px}
   .arrows button{width:48px;height:48px}
   .mini{font-size:16px}
   .mini i{display:none}

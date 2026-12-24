@@ -12,7 +12,8 @@ Before going live:
 - [ ] Set the exact opening time in `event` (it assumes 9 am on 5 February)
 - [ ] Add `registerUrl` when registration opens (every main button switches over by itself)
 - [ ] Put event photos in `assets/photos/`, update each `src`, set `photosAreReal: true`
-- [ ] Put speaker photos in `assets/speakers/` and fill in each `photo` (use pictures E-Cell took or has permission to use)
+- [ ] Confirm E-Cell may use the speaker photos and sponsor logos
+- [ ] Add the missing sponsor logos to `assets/sponsors/` and fill in `logo`
 - [ ] Check speakers, sponsors and follower counts with E-Cell
 - [ ] In `index.html`, make `og:image` a full link (`https://your-domain/assets/og.png`) so previews work on WhatsApp and LinkedIn
 
