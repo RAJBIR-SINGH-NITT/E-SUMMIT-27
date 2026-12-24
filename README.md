@@ -9,9 +9,10 @@ Double-click `index.html`. Or, for a local server: `python -m http.server 8000`,
 Almost everything is in **`js/content.js`**: dates, registration link, numbers, speakers, sponsors, photos and social counts. Change it, save, refresh. The E-Cell introduction is in `index.html`.
 
 Before going live:
-- [ ] Confirm the dates in `event`, then set `tentative: false`
+- [ ] Set the exact opening time in `event` (it assumes 9 am on 5 February)
 - [ ] Add `registerUrl` when registration opens (every main button switches over by itself)
 - [ ] Put event photos in `assets/photos/`, update each `src`, set `photosAreReal: true`
+- [ ] Put speaker photos in `assets/speakers/` and fill in each `photo` (use pictures E-Cell took or has permission to use)
 - [ ] Check speakers, sponsors and follower counts with E-Cell
 - [ ] In `index.html`, make `og:image` a full link (`https://your-domain/assets/og.png`) so previews work on WhatsApp and LinkedIn
 

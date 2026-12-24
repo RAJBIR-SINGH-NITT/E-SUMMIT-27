@@ -5,11 +5,9 @@
 window.SITE = {
 
   event: {
-    // TODO: put the confirmed dates here, then set tentative to false.
-    // Last year's summit was listed for 6 March, so this holds the same weekend.
-    start: '2027-03-05T09:00:00+05:30',
-    end:   '2027-03-07T18:00:00+05:30',
-    tentative: true,
+    start: '2027-02-05T09:00:00+05:30',   // 5 Feb, 9 am. Change the time once the schedule is out.
+    end:   '2027-02-06T18:00:00+05:30',
+    tentative: false,
     // Paste the registration link when it opens. Until then the main
     // button sends people to Instagram.
     registerUrl: ''
@@ -24,11 +22,15 @@ window.SITE = {
     { value: 141739, suffix: '',  label: 'impressions for E-Summit ’26', note: 'on Unstop' }
   ],
 
+  // featured: true puts a speaker in the big light bulbs at the top.
+  // photo: put the picture in assets/speakers and write its path, e.g.
+  // photo: 'assets/speakers/yashish-dahiya.jpg'. A portrait with the face near the
+  // top works best. While it is empty, the bulb shows their initials.
   speakers: [
-    { name: 'Satya Chakravarthy',     role: 'Co-founder, Agnikul Cosmos',                year: '2022–23' },
-    { name: 'Yashish Dahiya',         role: 'Co-founder, Policybazaar',                  year: '2024' },
-    { name: 'Ravi Garikipati',        role: 'Former CTO, Flipkart',                      year: '2020' },
-    { name: 'Shikhar Goel',           role: 'CTO, GeeksforGeeks',                        year: '2022–23' },
+    { name: 'Yashish Dahiya',         role: 'Co-founder, Policybazaar',                  year: '2024', featured: true, photo: '' },
+    { name: 'Satya Chakravarthy',     role: 'Co-founder, Agnikul Cosmos',                year: '2022–23', featured: true, photo: '' },
+    { name: 'Ravi Garikipati',        role: 'Former CTO, Flipkart',                      year: '2020', featured: true, photo: '' },
+    { name: 'Shikhar Goel',           role: 'CTO, GeeksforGeeks',                        year: '2022–23', featured: true, photo: '' },
     { name: 'Apoorv Bajaj',           role: 'Executive President, Bajaj Corporation',    year: '2020' },
     { name: 'Vivek Atray',            role: 'Ex-IAS officer, author and TEDx speaker',   year: '2020' },
     { name: 'Sandeep Das',            role: 'Consultant and bestselling business author', year: '2022–23' },

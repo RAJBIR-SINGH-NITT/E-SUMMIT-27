@@ -12,7 +12,15 @@
   $('#stats').innerHTML = S.reach.map(r =>
     `<li><i class="dot"></i><b data-n="${r.value}" data-x="${esc(r.suffix)}">${indian(r.value)}${esc(r.suffix)}</b><span>${say(r.label)}</span>${r.note ? `<small>${say(r.note)}</small>` : ''}</li>`).join('');
 
-  $('#people').innerHTML = S.speakers.map(p =>
+  // The four bulbs reuse the logo's outline (#glass) and base from the big bulb at the end
+  const base = $('.bulb .base').getAttribute('d'), sil = $('#glass path').getAttribute('d');
+  const initials = n => n.split(' ').map(w => w[0]).join('');
+  $('#stars').innerHTML = S.speakers.filter(p => p.featured).map(p =>
+    `<li><svg viewBox="92 14 190 282" ${p.photo ? `role="img" aria-label="${esc(p.name)}"` : 'aria-hidden="true"'}><path d="${sil}"/>${p.photo
+      ? `<image href="${esc(p.photo)}" x="96" y="20" width="182" height="216" preserveAspectRatio="xMidYMin slice" clip-path="url(#glass)"/><path class="edge" d="${sil}"/>`
+      : `<text x="187" y="156" text-anchor="middle">${esc(initials(p.name))}</text>`}<path d="${base}"/></svg><b>${esc(p.name)}</b><p>${say(p.role)}<small>E-Summit ${esc(p.year)}</small></p></li>`).join('');
+
+  $('#people').innerHTML = S.speakers.filter(p => !p.featured).map(p =>
     `<li><b>${esc(p.name)}</b><p>${say(p.role)}<small>E-Summit ${esc(p.year)}</small></p></li>`).join('');
 
   $('#backers').innerHTML = S.sponsors.map(s =>
