@@ -1,5 +1,7 @@
 # E-Summit ’27, NIT Trichy
 
+Live site: https://rajbir-singh-nitt.github.io/E-SUMMIT-27/
+
 Landing page for E-Summit ’27, run by E-Cell NIT Trichy. Plain HTML, CSS and JavaScript: no build step, no npm install.
 
 ## Run it
@@ -15,7 +17,7 @@ Before going live:
 - [ ] Confirm E-Cell may use the speaker photos and sponsor logos
 - [ ] Add the missing sponsor logos to `assets/sponsors/` and fill in `logo`
 - [ ] Check speakers, sponsors and follower counts with E-Cell
-- [ ] In `index.html`, make `og:image` a full link (`https://your-domain/assets/og.png`) so previews work on WhatsApp and LinkedIn
+- [ ] If the site moves to its own domain, update `og:url` and `og:image` in `index.html`
 
 ## Put it online
 GitHub: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
