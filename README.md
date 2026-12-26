@@ -1,8 +1,8 @@
-# E-Summit ’27, NIT Trichy
+# ALTERITY — Dare to be different
 
-Live site: https://rajbir-singh-nitt.github.io/E-SUMMIT-27/
+**Live website:** [E-Summit ’27, NIT Trichy](https://rajbir-singh-nitt.github.io/E-SUMMIT-27/)
 
-Landing page for E-Summit ’27, run by E-Cell NIT Trichy. Plain HTML, CSS and JavaScript: no build step, no npm install.
+The ALTERITY-themed landing page for E-Summit ’27, run by E-Cell NIT Trichy on 5–6 February 2027. The site features charcoal, electric lime and ivory styling, animated launch scenes, a countdown and an interactive gallery. Plain HTML, CSS and JavaScript require no build step.
 
 ## Run it
 Double-click `index.html`. Or, for a local server: `python -m http.server 8000`, then open http://localhost:8000
@@ -18,7 +18,7 @@ The page follows Hero & Registration, About & Theme, Why Attend, Flagship Events
 
 To open registration, paste the full HTTPS Unstop event URL into `event.registerUrl` in `js/content.js`. The hero and dates buttons then open that URL in a new tab. Until then, they show a coming-soon dialog with an Instagram updates link.
 
-Before going live:
+Before the summit:
 - [ ] Replace the fictional guests, quotes and sample events in `js/content.js`. Use a separate photo path per guest and remove `panel`, which only crops the sample triptych. The schedule uses each event's day and time in array order.
 - [ ] Set `preview: false` when both lists have been confirmed. Update the FAQ in `index.html` to match.
 - [ ] Set the exact opening time in `event` (it assumes 9 am on 5 February)
@@ -29,7 +29,7 @@ Before going live:
 - [ ] Check speakers, sponsors and follower counts with E-Cell
 - [ ] If the site moves to its own domain, update `og:url` and `og:image` in `index.html`
 
-## Put it online
+## Deployment
 GitHub: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
 
 ## What is where
@@ -41,7 +41,8 @@ GitHub: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
 | `js/scenes.js` | Orbits, exploded model, and globe |
 | `js/studio.js` | Guest portraits, canvas posters, programme, navigation and gallery |
 | `css/studio.css` | Matte palette, responsive layout and motion styles |
-| `css/style.css` | All styling |
+| `css/style.css` | Base styling |
+| `css/alterity.css` | ALTERITY palette and visual styling |
 | `assets/` | Logo (redrawn as SVG), photos, share image |
 | `vendor/` | GSAP 3.15, ScrollTrigger, Lenis 1.3, Three.js r159 |
 
