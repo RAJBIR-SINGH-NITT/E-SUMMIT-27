@@ -77,8 +77,8 @@ window.SITE = {
     { src: 'assets/photos/talk.svg',     caption: 'Guest lectures' },
     { src: 'assets/photos/pitch.svg',    caption: 'Breakthrough, the startup pitchfest' },
     { src: 'assets/photos/hack.svg',     caption: 'Pitchers, the 36-hour hackathon' },
-    { src: 'assets/photos/workshop.svg', caption: 'Workshops' },
-    { src: 'assets/photos/crowd.svg',    caption: 'Opening day' }
+    { src: 'assets/photos/workshops.jpg', caption: 'Workshops' },
+    { src: 'assets/photos/opening-day.jpg',    caption: 'Opening day' }
   ],
 
   // count: leave '' to show the link without a number.
