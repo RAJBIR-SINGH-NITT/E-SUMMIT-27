@@ -74,7 +74,7 @@ window.SITE = {
   // once they are all real, and the small note under the strip goes away.
   photosAreReal: false,
   photos: [
-    { src: 'assets/photos/talk.svg',     caption: 'Guest lectures' },
+    { src: 'assets/photos/guest-lectures.png',     caption: 'Guest lectures' },
     { src: 'assets/photos/pitch.svg',    caption: 'Breakthrough, the startup pitchfest' },
     { src: 'assets/photos/hack.svg',     caption: 'Pitchers, the 36-hour hackathon' },
     { src: 'assets/photos/workshops.jpg', caption: 'Workshops' },
