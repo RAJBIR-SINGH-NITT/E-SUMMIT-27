@@ -26,23 +26,27 @@
       n=normalize(normalMatrix*m); gl_Position=projectionMatrix*modelViewMatrix*p; }`,
     fragmentShader: `varying vec3 n; uniform vec3 lit,shade; uniform float edge,wash;
       void main(){ float d=dot(normalize(n),normalize(vec3(-.55,.75,.5)));
-      vec3 c=mix(shade,lit,smoothstep(edge-.02,edge+.02,d)); gl_FragColor=vec4(mix(c,vec3(1.),wash),1.); }`,
+      vec3 c=mix(shade,lit,smoothstep(edge-.63,edge+.54,d));
+      c+=.09*pow(1.-abs(normalize(n).z),3.);
+      gl_FragColor=vec4(mix(c,vec3(.98,.965,.92),wash),1.); }`,
     side: o.side ?? THREE.FrontSide
   });
-  THREE.ColorManagement.enabled = false;
   const flat = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
-  gl.outputColorSpace = THREE.LinearSRGBColorSpace;       // colours go to the screen as written
 
   const lathe = (pts, seg = 56) => new THREE.LatheGeometry(new THREE.SplineCurve(pts.map(p => new THREE.Vector2(p[0], p[1]))).getPoints(48).map(v => (v.x = Math.max(0, v.x), v)).sort((a, b) => a.y - b.y), seg);
 
   /* Rocket, one unit tall, profile taken from the E-Cell logo */
   const rocket = new THREE.Group();
-  const white = toon('#ffffff', '#dccb98', { edge: .16 }), black = toon('#3a3a3a', '#000000', { edge: .8 });
+  const white = toon('#fffef6', '#c2b6ac', { edge: .16 }), black = toon('#697990', '#202b40', { edge: .5 });
   const hull = lathe([[0, 1], [.052, .955], [.092, .86], [.116, .72], [.132, .56], [.168, .42], [.25, .27], [.345, .15], [.372, .085], [.33, .035], [.2, .012], [0, .01]]);
   rocket.add(new THREE.Mesh(hull, white));
   const ring = new THREE.Mesh(new THREE.TorusGeometry(.062, .017, 16, 40), black);
   ring.position.set(0, .69, .117); ring.rotation.x = -.1;
-  const pane = new THREE.Mesh(new THREE.CircleGeometry(.058, 32), flat('#F2B700'));
+  const pane = new THREE.Mesh(new THREE.SphereGeometry(.058, 32, 16), toon('#addcec','#295477'));
+  pane.scale.z = .38;
+  const reflection = new THREE.Mesh(new THREE.SphereGeometry(.012,12,8),flat('#ffffff'));
+  reflection.position.set(-.018,.71,.144);
+  rocket.add(reflection);
   pane.position.set(0, .69, .122); pane.rotation.x = -.1;
   rocket.add(ring, pane);
   for (const x of [-.09, .09]) {
@@ -68,8 +72,8 @@
     puffs.push({ u: (c + .5 + (rnd() - .5) * .9) / COLS - .5, v: (r + .4 + (rnd() - .5) * .8) / ROWS - .5, z: -.6 + rnd() * 2.6, s: .85 + rnd() * .6, born: .1 + .3 * (r / ROWS) + rnd() * .1, w: rnd() * 6.28 });
   }
   const IDLE = 34, vapour = Array.from({ length: IDLE }, (_, i) => ({ side: i % 2 ? 1 : -1, off: rnd(), rate: .07 + rnd() * .06, far: .5 + rnd() * 1.3, lift: rnd() * .3, s: .1 + rnd() * .13, z: (rnd() - .35) * .9 }));
-  const smokeMat = toon('#ffffff', '#ffdf85', { edge: -.2 });
-  const cloud = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 4), smokeMat, puffs.length + IDLE);
+  const smokeMat = toon('#fffdf6', '#e5c9ad', { edge: -.2 });
+  const cloud = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, innerWidth<760 ? 1 : 3), smokeMat, puffs.length + IDLE);
   cloud.frustumCulled = false; scene.add(cloud);
 
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => 1 - Math.pow(1 - x, 3);
@@ -82,12 +86,10 @@
     gl.setSize(W, H, false);
     cam.aspect = W / H; cam.updateProjectionMatrix();
     const fs = parseFloat(getComputedStyle(slot).fontSize) * k;
-    size = fs * 1.12;
-    bx = slotX(o, t) * k; by = (H / 2 - (slot.offsetTop + titleTop() + slot.offsetHeight)) * k + fs * .02;
+    size = fs * .97;
+    bx = (t.left + t.width/2 - o.left - W/2) * k;
+    by = (H/2 - t.bottom + o.top) * k + fs * .02;
   }
-  const title = document.querySelector('.title');
-  const titleTop = () => title.offsetTop;
-  const slotX = (o) => slot.offsetLeft + slot.offsetWidth / 2 - o.width / 2;
 
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), K = new THREE.Vector3();
   function draw(ms) {
@@ -99,7 +101,10 @@
     const heat = clamp((p - .015) / .1), up = clamp((p - .1) / .52), rise = up * up * (1 + up) * 7.5;
     const shake = heat * (1 - up) * .022 * size;
     rocket.scale.setScalar(size);
-    rocket.position.set(bx + Math.sin(t * 61) * shake, by + rise + Math.sin(t * 47) * shake * .5, .2);
+    rocket.position.set(bx + Math.sin(t * 61) * shake, by + rise + Math.sin(t*2)*.035 + Math.sin(t * 47) * shake * .5, .2);
+    cam.position.y = up*up*3;
+    cam.position.x = bx*up*.44;
+    cam.position.z = DIST - 2*heat*(1-up);
     rocket.rotation.set(.05, mx * .5 + up * 2.2, -mx * .05);
     flame.scale.set(.8 + heat * .5, (.02 + heat * (.34 + up * 2.4)) * (1 + Math.sin(t * 43) * .09 + Math.sin(t * 71) * .06), .8 + heat * .5);
     flame.rotation.y = -rocket.rotation.y;

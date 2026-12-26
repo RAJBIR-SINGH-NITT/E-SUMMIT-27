@@ -11,6 +11,8 @@ Double-click `index.html`. Or, for a local server: `python -m http.server 8000`,
 Almost everything is in **`js/content.js`**: dates, registration link, numbers, speakers, sponsors, photos and social counts. Change it, save, refresh. The E-Cell introduction is in `index.html`.
 
 Before going live:
+- [ ] Replace the fictional guests, quotes and sample events in `js/content.js`. Use a separate photo path per guest and remove `panel`, which only crops the sample triptych. The schedule uses each event's day and time in array order.
+- [ ] Set `preview: false` when both lists have been confirmed. Update the FAQ in `index.html` to match.
 - [ ] Set the exact opening time in `event` (it assumes 9 am on 5 February)
 - [ ] Add `registerUrl` when registration opens (every main button switches over by itself)
 - [ ] Put event photos in `assets/photos/`, update each `src`, set `photosAreReal: true`
@@ -28,6 +30,9 @@ GitHub: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
 | `js/content.js` | All editable content |
 | `js/main.js` | Countdown, scroll motion, menu |
 | `js/launch.js` | The 3D rocket and smoke |
+| `js/scenes.js` | Orbits, exploded model, and globe |
+| `js/studio.js` | Guest portraits, canvas posters, programme, navigation and gallery |
+| `css/studio.css` | Matte palette, responsive layout and motion styles |
 | `css/style.css` | All styling |
 | `assets/` | Logo (redrawn as SVG), photos, share image |
 | `vendor/` | GSAP 3.15, ScrollTrigger, Lenis 1.3, Three.js r159 |

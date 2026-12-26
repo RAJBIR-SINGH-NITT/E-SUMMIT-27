@@ -1,0 +1,169 @@
+(() => {
+  const $ = q => document.querySelector(q);
+  const all = q => [...document.querySelectorAll(q)];
+  const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const svg of all('#stars svg, #bulb')) {
+    const lens = $('#glass path').cloneNode();
+    lens.setAttribute('fill','url(#lens)');
+    svg.append(lens);
+    const shine = document.createElementNS('http://www.w3.org/2000/svg','path');
+    shine.setAttribute('d','M121 119 Q126 86 157 74 M121 132 L122 138');
+    shine.setAttribute('class','shine');
+    svg.append(shine);
+    if (motion) {
+      svg.onpointermove = e => {
+        const r = svg.getBoundingClientRect();
+        shine.setAttribute('transform','translate('+((e.clientX-r.left)/r.width*12-5)+' 0)');
+      };
+      svg.onpointerleave = () => shine.removeAttribute('transform');
+    }
+  }
+  const add = (parent, tag, text = '') => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    parent.append(el);
+    return el;
+  };
+  all('.sample').forEach(el => el.hidden = !SITE.preview);
+  SITE.guests.forEach(g => {
+    const card = add($('#guests'), 'article');
+    const frame = add(card, 'div');
+    const image = add(frame, 'img');
+    image.alt = g.name;
+    image.loading = 'lazy';
+    image.src = g.photo;
+    if (g.panel != null) {
+      image.style.width = '300%';
+      image.style.left = -100 * g.panel + '%';
+    }
+    add(card, 'h3', g.name);
+    add(card, 'strong', g.role);
+    add(card, 'p', g.about);
+    add(card, 'blockquote', '“' + g.quote + '”');
+  });
+  const link = $('[data-cta]').cloneNode(true);
+  $('#registration').append(SITE.event.registerUrl ? '' : 'Registration hasn’t opened yet. ', link);
+  if (SITE.event.registerUrl) {
+    const reg = add($('#menu'), 'a', 'Register ↗');
+    reg.href = SITE.event.registerUrl;
+  }
+  for (const day of [1,2]) {
+    const list = add($('#schedule'), 'div');
+    add(list,'strong','Day 0' + day);
+    SITE.events.filter(e => e.day === day).forEach(e => {
+      const row = add(list,'p');
+      add(row,'span',e.time);
+      add(row,'b',e.name);
+    });
+  }
+
+  // Each poster uses the same editable title as its accessible heading.
+  SITE.events.forEach((event, i) => {
+    const card = add($('#posters'),'article');
+    const c = add(card,'canvas');
+    c.width = 960; c.height = 540;
+    c.setAttribute('aria-hidden','true');
+    const ctx = c.getContext('2d');
+    add(card,'small', '0' + (i + 1) + '   /   ' + event.type);
+    add(card,'h3',event.name);
+    add(card,'p',event.about);
+    function paint(x = 0, y = 0) {
+      ctx.save();
+      ctx.fillStyle = ['#e9b649','#b7d2e4','#eaa284','#f7d676'][i%4];
+      ctx.fillRect(0,0,960,540);
+      ctx.translate(480,270);
+      const ratio = c.clientWidth / c.clientHeight;
+      ctx.scale(Math.min(1,ratio*540/960),Math.min(1,960/540/ratio));
+      ctx.rotate([-.14,.08,-.06,.12][i%4] + x*.07);
+      ctx.strokeStyle = '#fff9e0';
+      ctx.lineWidth = 3;
+      for (let n=0;n<20;n++) {
+        ctx.beginPath();
+        ctx.ellipse(120*x,80*y,180+n*17,75+n*9,n*.065+i+x*.4,0,Math.PI*2);
+        ctx.stroke();
+      }
+      ctx.font = '900 172px Anybody, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const title = event.name.toUpperCase();
+      ctx.scale(810/ctx.measureText(title).width,1);
+      ctx.strokeStyle = '#202b40';
+      ctx.fillStyle = '#202b40';
+      ctx.lineWidth = 2;
+      for (let row=-2;row<=2;row++) {
+        const dy = row*150 + 16 + y*35;
+        if (row) ctx.strokeText(title,row*x*60,dy);
+        else ctx.fillText(title,0,dy);
+      }
+      ctx.restore();
+    }
+    document.fonts.ready.then(() => paint());
+    new ResizeObserver(() => paint()).observe(c);
+    if (motion) {
+      c.onpointermove = e => paint(e.offsetX/c.clientWidth*2-1,e.offsetY/c.clientHeight*2-1);
+      c.onpointerleave = () => paint();
+    }
+  });
+
+  const sections = all('main section'), links = all('#menu a[href^="#"]');
+  const bar = add($('#nav'),'div');
+  bar.className = 'progress';
+  let current;
+  function update() {
+    bar.style.transform = 'scaleX('+scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+')';
+    const active = sections.filter(s=>s.getBoundingClientRect().top < innerHeight*.38).pop();
+    if (active !== current) {
+      current = active;
+      links.forEach(a => a.hash === '#'+active?.id ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
+    }
+  }
+  addEventListener('scroll',update,{passive:true});
+  addEventListener('resize',update);
+  update();
+
+  const viewer = $('#viewer');
+  viewer.onclick = e => { if (e.target.tagName !== 'IMG') viewer.close(); };
+  all('#strip li').forEach(li => {
+    const img = li.querySelector('img');
+    const btn = add(li,'button');
+    li.prepend(btn);
+    btn.append(img);
+    btn.onclick = () => {
+      viewer.querySelector('img').src = img.src;
+      viewer.querySelector('img').alt = viewer.querySelector('p').textContent = img.alt;
+      viewer.showModal();
+    };
+  });
+  all('.progs div').forEach((row,i) => {
+    row.tabIndex = 0;
+    row.onpointerenter = row.onfocus = () => $('.assembly').dataset.focus = i;
+    row.onpointerleave = row.onblur = () => delete $('.assembly').dataset.focus;
+  });
+  if (!motion) return;
+  all('.stars li, #guests article, .btn').forEach(el => {
+    el.onpointermove = e => {
+      if(e.pointerType !== 'mouse') return;
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+      el.style.transform = el.matches('.btn') ? 'translate('+x*10+'px,'+y*8+'px)' :
+        'perspective(900px) rotateY('+x*14+'deg) rotateX('+(-y*12)+'deg) translateZ(12px)';
+    };
+    el.onpointerleave = () => el.style.transform = '';
+  });
+  const strip = $('#strip');
+  function depth() {
+    const rects = [...strip.children].map(el => el.getBoundingClientRect());
+    rects.forEach((r,i) => {
+      const d = Math.max(-1,Math.min(1,(r.left-parseFloat(getComputedStyle(strip).paddingLeft))/r.width));
+      strip.children[i].firstChild.style.transform = 'perspective(1200px) rotateY('+(-16*d)+'deg) scale('+(1-.11*Math.abs(d))+')';
+    });
+  }
+  strip.onscroll = depth;
+  addEventListener('resize',depth);
+  depth();
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.from('.stars li svg',{y:45,opacity:0,stagger:.13,scrollTrigger:{trigger:'#stars',start:'top 88%'}});
+    gsap.from('#strip li',{y:60,rotation:4,stagger:.1,scrollTrigger:{trigger:strip,start:'top 95%',end:'top 50%',scrub:true}});
+    gsap.from('#bulb',{scale:1.18,scrollTrigger:{trigger:'#bulb',start:'top 90%',end:'center 55%',scrub:true}});
+  }
+})();

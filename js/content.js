@@ -3,6 +3,19 @@
    Save it, refresh the page, done. No build step.
 ------------------------------------------------------------------- */
 window.SITE = {
+  // Replace each photo with a single portrait and remove panel. Switch preview off after confirmation.
+  preview: true,
+  guests: [
+    {name:'Mira Sen', photo:'assets/guests.png', panel:0, role:'Founder, Loomline', about:'Loomline connects independent textile studios with small clothing labels.', quote:'Our first prototype was a notebook passed between three weavers.'},
+    {name:'Kabir Rao', photo:'assets/guests.png', panel:1, role:'Co-founder, Relay Cart', about:'Relay Cart helps neighbourhood shops share delivery routes.', quote:'We rode along on fifty deliveries before we wrote a line of code.'},
+    {name:'Tara Menon', photo:'assets/guests.png', panel:2, role:'CEO, Fieldnote Labs', about:'Fieldnote builds low-cost soil sensors for farming cooperatives.', quote:'The real test was whether someone could fix it with tools already on the farm.'}
+  ],
+  events: [
+    {name:'Pitch Storm', type:'Pitch competition', day:1, time:'10 AM', about:'Take the stage with a three-minute pitch. Defend your numbers in a live round of questions from founders.'},
+    {name:'Brand Forge', type:'Design sprint', day:1, time:'2 PM', about:'Draw a surprise brief and build a brand from scratch. Present a name, a visual identity and your first campaign.'},
+    {name:'Escape VC', type:'Strategy game', day:2, time:'10 AM', about:'Step into an investor’s shoes. Follow the clues in a startup’s accounts and decide whether to sign the deal.'},
+    {name:'Zero to One', type:'Workshop', day:2, time:'2 PM', about:'Bring a problem from campus. Interview a potential user and leave with a paper prototype you can test.'}
+  ],
 
   event: {
     start: '2027-02-05T09:00:00+05:30',   // 5 Feb, 9 am. Change the time once the schedule is out.

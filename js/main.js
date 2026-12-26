@@ -15,9 +15,9 @@
   // The four bulbs reuse the logo's outline (#glass) and base from the big bulb at the end
   const base = $('.bulb .base').getAttribute('d'), sil = $('#glass path').getAttribute('d');
   const initials = n => n.split(' ').map(w => w[0]).join('');
-  $('#stars').innerHTML = S.speakers.filter(p => p.featured).map(p =>
+  $('#stars').innerHTML = S.speakers.filter(p => p.featured).map((p,i) =>
     `<li><svg viewBox="92 14 190 282" ${p.photo ? `role="img" aria-label="${esc(p.name)}"` : 'aria-hidden="true"'}><path d="${sil}"/>${p.photo
-      ? `<image href="${esc(p.photo)}" x="96" y="46" width="182" height="190" preserveAspectRatio="xMidYMin slice" clip-path="url(#glass)"/><path class="edge" d="${sil}"/>`
+      ? `<g clip-path="url(#glass)"><image href="${esc(p.photo)}" x="96" y="20" width="182" height="218" preserveAspectRatio="xMidYMid slice" style="filter:grayscale(1) blur(12px)"/><image href="${esc(p.photo)}" x="96" y="${[55,48,54,60][i]??50}" width="182" height="188" preserveAspectRatio="xMidYMin slice" mask="url(#portraitFade)"/></g><path class="edge" d="${sil}"/>`
       : `<text x="187" y="156" text-anchor="middle">${esc(initials(p.name))}</text>`}<path d="${base}"/></svg><b>${esc(p.name)}</b><p>${say(p.role)}<small>E-Summit ${esc(p.year)}</small></p></li>`).join('');
 
   $('#people').innerHTML = S.speakers.filter(p => !p.featured).map(p =>
@@ -51,6 +51,7 @@
     const d1 = ist(start, { day: 'numeric' }), d2 = ist(end, { day: 'numeric' });
     const m1 = ist(start, { month: 'long' }), m2 = ist(end, { month: 'long' }), y = ist(start, { year: 'numeric' });
     const days = m1 === m2 ? (d1 === d2 ? d1 : `${d1}–${d2}`) : `${d1} ${m1} –`;
+    $('.edition').textContent = 'NIT Trichy   /   ' + days + ' ' + (m1 === m2 ? m1 : d2+' '+m2) + ' ' + y;
     $('#bigdate').innerHTML = `<span>${days}</span><span>${m1 === m2 ? m1 : `${d2} ${m2}`}</span><span>${y}</span>`;
     when.textContent = `Lift-off on ${d1} ${m1} ${y}${S.event.tentative ? ' (tentative)' : ''}`;
     $('[data-tent]').hidden = !S.event.tentative;
@@ -102,70 +103,61 @@
 
   const strip = $('#strip');
   const step = dir => {
-    const w = strip.children[0].getBoundingClientRect().width + parseFloat(getComputedStyle(strip).columnGap);
+    const w = strip.children[0].offsetWidth + parseFloat(getComputedStyle(strip).columnGap);
     strip.scrollTo({ left: Math.round(strip.scrollLeft / w + dir) * w, behavior: calm ? 'auto' : 'smooth' });
   };
   $('#prev').onclick = () => step(-1);
   $('#next').onclick = () => step(1);
   strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } });
 
-  /* ---------- Speaker names stretch as they pass the middle ---------- */
-  const names = $$('#people b'), NARROW = 56, WIDE = 100;
-  let room = names.map(() => 1);
-  function fitNames() {                          // how far each name can stretch before it runs out of space
-    const w = st => { names.forEach(n => { n.style.fontStretch = st + '%'; n.style.width = 'max-content'; }); const r = names.map(n => n.getBoundingClientRect().width); names.forEach(n => { n.style.width = ''; }); return r; };
-    const a = w(NARROW), b = w(WIDE), side = innerWidth > 760;
-    room = names.map((n, i) => {
-      const li = n.parentNode.getBoundingClientRect(), p = n.nextElementSibling.getBoundingClientRect();
-      return Math.max(0, Math.min(1, ((side ? p.left - 24 : li.right) - li.left - a[i]) / (b[i] - a[i])));
-    });
-    lens(true);
-  }
-  function lens(force) {
-    const mid = innerHeight * .5, reach = innerHeight * .34;
-    const box = $('#people').getBoundingClientRect();
-    if (force !== true && (box.bottom < 0 || box.top > innerHeight)) return;
-    const rects = names.map(n => n.parentNode.getBoundingClientRect());
-    names.forEach((n, i) => {
-      const k = Math.max(0, 1 - Math.abs(rects[i].top + rects[i].height / 2 - mid) / reach);
-      n.style.fontStretch = (NARROW + (WIDE - NARROW) * room[i] * k * k * (3 - 2 * k)).toFixed(1) + '%';
-    });
-  }
-
   /* ---------- Flight path through the reach numbers ---------- */
   const flight = $('#flight'), ghost = $('.ghost'), trail = $('.trail'), craft = $('.craft');
-  let len = 0;
+  const stops = $$('#stats li');
+  let len = 0, progress = 0;
   function plot() {
     const o = flight.getBoundingClientRect(), wide = innerWidth > 760;
-    const p = $$('.dot').map(d => { const r = d.getBoundingClientRect(); return [r.left - o.left + 8, r.top - o.top + 8]; });
-    if (wide) { p.unshift([-innerWidth * .06, o.height]); p.push([p[p.length - 1][0] + 6, -innerHeight * .5]); }
-    else { p.unshift([p[0][0], -30]); p.push([p[p.length - 1][0], o.height + 60]); }
+    const p = $$('.dot').map(d => {
+      const r = d.getBoundingClientRect();
+      return [r.left - o.left + r.width / 2, r.top - o.top + r.height / 2];
+    });
+    if (wide) { p.unshift([-innerWidth * .06, o.height]); p.push([p[p.length - 1][0], -flight.offsetTop-45]); }
+    else { p.reverse(); p.unshift([p[0][0], o.height - 4]); }
     let d = `M${p[0]}`;
     for (let i = 0; i < p.length - 1; i++) {
       const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c, t = 1 / 6;
-      d += `C${b[0] + (c[0] - a[0]) * t},${b[1] + (c[1] - a[1]) * t} ${c[0] - (e[0] - b[0]) * t},${c[1] - (e[1] - b[1]) * t} ${c}`;
+      const exitX = Math.min(b[0] + (c[0] - a[0]) * t, c[0]);
+      const enterY = Math.max(c[1] - (e[1] - b[1]) * t, c[1]);
+      d += wide ? `C${exitX},${b[1] + (c[1] - a[1]) * t} ${c[0] - (e[0] - b[0]) * t},${enterY} ${c}` : `L${c}`;
+      if(i < stops.length){
+        trail.setAttribute('d',d);
+        stops[wide ? i : stops.length-1-i].dataset.at = trail.getTotalLength();
+      }
     }
     ghost.setAttribute('d', d); trail.setAttribute('d', d);
     len = trail.getTotalLength();
     trail.style.strokeDasharray = `${len} ${len}`;
+    fly(progress);
   }
   function fly(k) {
     if (!len) return;
-    const at = len * k, a = trail.getPointAtLength(at), b = trail.getPointAtLength(Math.max(0, at - 6));
+    progress = k;
+    const at = len * k, a = trail.getPointAtLength(at), b = trail.getPointAtLength(Math.max(0, at - 12));
+    const ahead = trail.getPointAtLength(Math.min(len,at+12));
+    stops.forEach(stop=>stop.classList.toggle('passed',at+.1 >= +stop.dataset.at));
     trail.style.strokeDashoffset = len - at;
-    const ang = Math.atan2(a.y - b.y, a.x - b.x) * 180 / Math.PI;
-    craft.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${ang})`);
+    const ang = Math.atan2(ahead.y - b.y, ahead.x - b.x) * 180 / Math.PI;
+    craft.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${ang})${innerWidth <= 760 ? " scale(.55)" : ""}`);
   }
 
   /* ---------- Scroll motion ---------- */
   let lenis = null;
   window.LAUNCH = { p: 0 };                      // read by launch.js
-  document.fonts.ready.then(() => { fitNames(); plot(); fly(calm ? 1 : 0); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
-  tone(); lens();
-  addEventListener('resize', fitNames);
+  document.fonts.ready.then(() => { plot(); fly(calm ? 1 : 0); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
+  tone();
+
 
   $('#launch').onclick = () => lenis
-    ? lenis.scrollTo('#about', { duration: 4.2, offset: 0, easing: t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2 })
+    ? lenis.scrollTo('#about', { duration: 2.8, offset: 0, easing: t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2 })
     : $('#about').scrollIntoView();
 
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
@@ -177,14 +169,14 @@
   }));
 
   if (calm || !window.gsap) {
-    addEventListener('scroll', () => { tone(); lens(); }, { passive: true });
+    addEventListener('scroll', () => { tone(); }, { passive: true });
     addEventListener('resize', () => { plot(); fly(1); });
     return;
   }
 
   gsap.registerPlugin(ScrollTrigger);
-  lenis = new Lenis({ lerp: .11 });
-  lenis.on('scroll', () => { ScrollTrigger.update(); tone(); lens(); });
+  lenis = new Lenis({ lerp: .11, prevent: el => el.closest?.('dialog, .nav.open nav') });
+  lenis.on('scroll', () => { ScrollTrigger.update(); tone(); });
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 
@@ -197,12 +189,12 @@
     .to('.word .l', { xPercent: -5, duration: .5, ease: 'power2.in' }, .12)
     .to('.word .r,.word .yr', { x: () => innerWidth * .05, duration: .5, ease: 'power2.in' }, .12)
     .to('.slot svg', { y: () => -innerHeight * 1.3, duration: .5, ease: 'power2.in' }, .1)
-    .to('.deck', { autoAlpha: 0, y: -30, duration: .16 }, .2)
+    .to('.deck,.edition', { autoAlpha: 0, y: -30, duration: .16 }, .2)
     .to('.whiteout', { opacity: 1, duration: .14 }, .66)
     .to({}, { duration: .2 }, .8);
 
   // Reach
-  ScrollTrigger.create({ trigger: '#flight', start: 'top 78%', end: 'bottom 62%', scrub: .6, animation: gsap.to({ k: 0 }, { k: 1, ease: 'none', onUpdate() { fly(this.targets()[0].k); } }) });
+  ScrollTrigger.create({ trigger: '#reach', start: 'top 75%', end: 'bottom 32%', scrub: .45, animation: gsap.to({ k: 0 }, { k: 1, ease: 'sine.inOut', onUpdate() { fly(this.targets()[0].k); } }) });
   $$('#stats b').forEach(b => {
     const n = +b.dataset.n, o = { v: 0 };
     gsap.to(o, { v: n, duration: 1.5, ease: 'expo.out', scrollTrigger: { trigger: b, start: 'top 88%', once: true }, onUpdate: () => { b.textContent = indian(o.v) + b.dataset.x; } });

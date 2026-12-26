@@ -81,7 +81,7 @@ main>section:not(.hero){position:relative;padding:var(--gap) var(--pad)}
 .reach{background:#000;color:#fff;overflow:hidden}
 .flight{position:relative;margin-top:clamp(40px,5vw,72px)}
 .path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.path path{fill:none}.path .craft path{fill:#fff}
+.path>path{fill:none}
 .ghost{stroke:#3a3a3a;stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
 .trail{stroke:var(--yellow);stroke-width:8;stroke-linecap:round}
 #stats{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:clamp(24px,3vw,56px)}
@@ -97,7 +97,7 @@ main>section:not(.hero){position:relative;padding:var(--gap) var(--pad)}
 .dot{position:absolute;left:0;top:0;width:16px;height:16px}
 #stats li:nth-child(4) .dot{left:auto;right:calc(var(--pad)*-.55);top:62%}
 
-/* Speakers: the name nearest the middle of the screen stretches */
+/* Speakers */
 .speakers{background:var(--yellow)}
 .stars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(20px,3.4vw,56px);margin-top:clamp(40px,5vw,80px)}
 .stars svg{display:block;width:100%;max-height:62vh;margin-bottom:22px}
@@ -113,14 +113,7 @@ main>section:not(.hero){position:relative;padding:var(--gap) var(--pad)}
 #people p{line-height:1.3;font-weight:500}
 #people small{display:block;font-size:16px;margin-top:2px}
 
-/* Sponsors: the three rings of the bulb's base */
-.sponsors{background:#fff;overflow:hidden}
-.rings{display:grid;gap:clamp(10px,1.1vw,18px);margin:clamp(40px,5vw,80px) calc(var(--pad)*-1 - 40px) 0}
-.ring{background:#000;border-radius:999px;height:clamp(78px,10.5vw,176px);overflow:hidden;display:flex;align-items:center}
-.ring:nth-child(2){margin-inline:4vw -4vw}.ring:nth-child(3){margin-inline:-2vw 6vw}
-.ring div{display:flex;flex:none;gap:.7em;white-space:nowrap;font:900 clamp(38px,5.6vw,96px)/1 var(--display);font-stretch:72%;letter-spacing:-.02em;color:#fff;will-change:transform;padding-left:60px}
-.ring span{flex:none}
-.ring span:nth-child(even){color:var(--yellow)}
+/* Sponsors */
 #backers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(16px,2vw,32px);margin-top:clamp(40px,4.5vw,72px)}
 .tile{position:relative;aspect-ratio:3/2;display:grid;place-items:center;border:3px solid #000;margin-bottom:14px;background:#fff}
 .tile img{position:absolute;inset:12% 14%;width:72%;height:76%;object-fit:contain}
@@ -131,7 +124,7 @@ main>section:not(.hero){position:relative;padding:var(--gap) var(--pad)}
 .ask{margin-top:clamp(40px,4.5vw,72px);font-size:clamp(20px,1.9vw,30px);font-weight:600}
 
 /* Moments */
-main>section.moments{background:#fff;padding-top:0;scroll-margin-top:120px}
+main>section.moments{background:#fff;padding-top:0;scroll-margin-top:0}
 .mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
 .arrows{display:flex;gap:10px;flex:none}
 .arrows button{width:58px;height:58px;border-radius:50%;border:3px solid #000;background:#fff;color:#000;cursor:pointer;display:grid;place-items:center;transition:background .2s}
