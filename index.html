@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>E-Summit ’27, NIT Trichy</title>
 <meta name="description" content="E-Summit ’27 is the entrepreneurship summit of NIT Trichy: two days of talks, workshops and startup pitches, run by E-Cell.">
-<meta name="theme-color" content="#fbe29a">
+<meta name="theme-color" content="#171914">
 <meta property="og:title" content="E-Summit ’27, NIT Trichy">
 <meta property="og:description" content="Two days of talks, workshops and startup pitches, run by E-Cell NIT Trichy.">
 <meta property="og:url" content="https://rajbir-singh-nitt.github.io/E-SUMMIT-27/">
@@ -16,6 +16,7 @@
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="css/alterity.css">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -27,12 +28,13 @@
   </a>
   <nav id="menu" aria-label="Sections">
     <a href="#about">About</a>
-    <a href="#reach">Reach</a>
-    <a href="#lectures">Guest Lectures</a>
+    <a href="#why-attend">Why attend</a>
     <a href="#events">Events</a>
-    <a href="#speakers">Speakers</a>
+    <a href="#lectures">2027 lineup</a>
+    <a href="#speakers">Past speakers</a>
+    <a href="#reach">Impact</a>
     <a href="#sponsors">Sponsors</a>
-    <a href="#moments">Moments</a>
+    <a href="#moments">Highlights</a>
     <a href="#visit">FAQ</a>
     <a href="#dates">Dates</a>
   </nav>
@@ -43,9 +45,11 @@
 <main>
 
 <!-- Hero: the rocket is the i in Summit. Scrolling launches it. -->
-<section class="hero" id="top" data-tone="yellow">
+<section class="hero" id="top" data-tone="black">
   <div class="stage">
     <canvas class="orbit" data-scene="orbit" aria-hidden="true"></canvas>
+    <img class="form-art" src="assets/alterity-form.svg" alt="" aria-hidden="true">
+    <div class="theme-lockup"><p class="theme-name">ALTERITY</p><p class="theme-tagline">Dare to be different.</p></div>
     <div class="edition"></div>
     <h1 class="title">
       <span class="sr">E-Summit ’27</span>
@@ -57,9 +61,10 @@
       <div class="pitch">
         <p>The entrepreneurship summit of NIT Trichy. Two days of talks, workshops and startup pitches, run by students.</p>
         <div class="acts">
-          <a class="btn" data-cta href="https://www.instagram.com/ecellnitt/" target="_blank" rel="noopener">Get updates on Instagram</a>
+          <a class="btn" data-register href="#registration-options">Register on Unstop ↗</a>
           <button class="btn line" id="launch" type="button">Launch ↗</button>
         </div>
+        <div id="registration-options" class="registration-status" tabindex="-1"><span data-registration-status>Unstop registration link coming soon.</span> <a href="https://www.instagram.com/ecellnitt/" target="_blank" rel="noopener">Get updates on Instagram</a></div>
       </div>
       <div class="clock" id="clock" role="timer" aria-label="Countdown to E-Summit ’27">
         <p class="when" data-when></p>
@@ -75,7 +80,9 @@
 </section>
 
 <section class="about" id="about" data-tone="white">
+  <p class="section-index">02 / About E-Summit ’27 &amp; Theme</p>
   <h2>Run by students since 2005</h2>
+  <p class="theme-intro">ALTERITY · Dare to be different. A theme for questioning familiar assumptions and building new ideas.</p>
   <div class="cols">
     <p class="lead"><span class="nb">E-Cell</span> is the entrepreneurship cell of NIT Trichy, a non-profit student team. We help people on campus take an idea, test it and build it into something real. <span class="nb">E-Summit</span> is the two days a year when all of that happens in one place.</p>
     <canvas class="assembly" data-scene="assembly" aria-hidden="true"></canvas>
@@ -89,7 +96,41 @@
   </div>
 </section>
 
-<section class="reach" id="reach" data-tone="white">
+<section id="why-attend" class="why" data-tone="white">
+  <p class="section-index">03 / Why Attend?</p>
+  <h2>Why attend?</h2>
+  <div class="why-grid">
+    <article><span>01</span><h3>Learn from founders</h3><p>Hear entrepreneurs share their experiences in guest lectures and founder conversations.</p></article>
+    <article><span>02</span><h3>Test your ideas</h3><p>Put ideas into practice through startup pitches, design sprints and workshops.</p></article>
+    <article><span>03</span><h3>Meet your community</h3><p>Connect with students, mentors and builders through the NIT Trichy entrepreneurship community.</p></article>
+  </div>
+</section>
+
+<section id="events" data-tone="white">
+  <p class="section-index">04 / Flagship Events &amp; Competitions</p>
+  <p class="label sample">Preview / Sample programme</p>
+  <h2>Events</h2>
+  <div id="posters"></div>
+  <h3>Two-day schedule</h3>
+  <div id="schedule"></div>
+</section>
+
+<section id="lectures" data-tone="white">
+  <p class="section-index">05 / 2027 Speaker Lineup</p>
+  <p class="label sample">Preview / Fictional guests and sample quotes</p>
+  <h2>Guest Lectures</h2>
+  <div id="guests"></div>
+</section>
+
+<section class="speakers" id="speakers" data-tone="black">
+  <p class="section-index">06 / Past Speakers</p>
+  <h2>They have spoken here</h2>
+  <ul class="stars" id="stars"></ul>
+  <ol id="people"></ol>
+</section>
+
+<section class="reach" id="reach" data-tone="black">
+  <p class="section-index">07 / Impact in Numbers</p>
   <canvas data-scene="earth" aria-hidden="true"></canvas>
   <h2>How far <span class="nb">E-Summit</span> travels</h2>
   <div class="flight" id="flight">
@@ -120,25 +161,8 @@
   </div>
 </section>
 
-<section id="lectures" data-tone="white">
-  <p class="label sample">Preview / Fictional guests and sample quotes</p>
-  <h2>Guest Lectures</h2>
-  <div id="guests"></div>
-</section>
-<section id="events" data-tone="white">
-  <p class="label sample">Preview / Sample programme</p>
-  <h2>Events</h2>
-  <div id="posters"></div>
-  <h3>Two-day schedule</h3>
-  <div id="schedule"></div>
-</section>
-<section class="speakers" id="speakers" data-tone="yellow">
-  <h2>They have spoken here</h2>
-  <ul class="stars" id="stars"></ul>
-  <ol id="people"></ol>
-</section>
-
 <section class="sponsors" id="sponsors" data-tone="white">
+  <p class="section-index">08 / Sponsors &amp; Partners</p>
   <h2>Past sponsors and partners</h2>
   <div class="rings" id="rings" aria-hidden="true"></div>
   <ul id="backers"></ul>
@@ -146,6 +170,7 @@
 </section>
 
 <section class="moments" id="moments" data-tone="white">
+  <p class="section-index">09 / Past Summit Highlights</p>
   <div class="mhead">
     <h2>Moments from past years</h2>
     <div class="arrows">
@@ -158,11 +183,13 @@
 </section>
 
 <section id="visit" data-tone="white">
+  <p class="section-index">10 / FAQ &amp; Contact</p>
   <h2>FAQ</h2>
   <details><summary>Where is E-Summit?</summary>Join us at NIT Trichy in Tiruchirappalli, Tamil Nadu. <a href="#dates">See dates and directions</a>.</details>
   <details><summary>How do I register?</summary><p id="registration"></p></details>
   <details><summary>When will the lineup be confirmed?</summary>We’ll update the guest list and schedule here once the programme is confirmed.</details>
 </section>
+
 <section class="dates" id="dates" data-tone="white">
   <div class="dgrid">
     <div class="dtext">
@@ -170,7 +197,7 @@
       <p class="where">NIT Trichy, Tiruchirappalli, Tamil Nadu 620015</p>
       <p class="tent" data-tent hidden>These dates are tentative. <span class="nb">E-Cell</span> will confirm them soon.</p>
       <div class="acts">
-        <a class="btn yellow" data-cta href="https://www.instagram.com/ecellnitt/" target="_blank" rel="noopener">Get updates on Instagram</a>
+        <a class="btn yellow" data-register href="#registration-options">Register on Unstop ↗</a>
         <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=NIT+Trichy" target="_blank" rel="noopener">Open in Maps</a>
       </div>
     </div>
@@ -213,6 +240,14 @@
 </main>
 <dialog id="viewer"><button aria-label="Close picture">×</button><img alt=""><p></p></dialog>
 
+<dialog id="registration-dialog" aria-labelledby="registration-title">
+  <h2 id="registration-title">Register on Unstop</h2>
+  <p>The registration link is coming soon. Get updates from E-Cell on Instagram in the meantime.</p>
+  <div class="acts">
+    <a class="btn" href="https://www.instagram.com/ecellnitt/" target="_blank" rel="noopener">Get updates on Instagram</a>
+    <form method="dialog"><button class="btn line" type="submit">Close</button></form>
+  </div>
+</dialog>
 <script src="js/content.js"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>

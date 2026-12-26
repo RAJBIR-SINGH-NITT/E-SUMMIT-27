@@ -1,0 +1,220 @@
+/* ALTERITY — visual layer. The original animation hooks remain in place. */
+:root {
+  --charcoal: #171914;
+  --ivory: #efeee5;
+  --acid: #d5fa51;
+  --olive: #596526;
+  --soft-ink: #41463a;
+  --ink: var(--charcoal);
+  --paper: var(--ivory);
+  --yellow: var(--acid);
+  --ocean: #526321;
+  --coral: #a4bd39;
+  --clay: #4e5e1e;
+  --glow: var(--ivory);
+  --section-space: clamp(48px, 6.5vw, 104px);
+}
+
+body { background: var(--charcoal); color: var(--charcoal); }
+main { background: var(--ivory); }
+main > section:not(.hero)::before { display: none; }
+main > section:not(.hero) { background: var(--ivory); color: var(--charcoal); }
+main > :is(#why-attend, #lectures) { background: #e3e5d5; }
+main > :is(#speakers, #reach, .dates) { background: var(--charcoal); color: var(--ivory); }
+main :is(#speakers, #reach, .dates) h2 { color: var(--ivory); }
+main #about::before, main #dates::before { display: none; }
+main #about { margin-top: 0; }
+main > section:not(.hero) { padding-block: var(--section-space); }
+.section-index {
+  font: 700 13px/1.4 var(--text);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 18px;
+}
+:is(#speakers, #reach, .dates) .section-index { color: var(--acid); }
+h2, h3, .theme-name { letter-spacing: -.055em; }
+h2 { text-wrap: balance; }
+.theme-intro {
+  max-width: 55ch;
+  margin-top: 20px;
+  font-size: clamp(19px, 1.7vw, 26px);
+  line-height: 1.4;
+  color: var(--soft-ink);
+}
+
+/* The fixed navigation remains readable over both light and dark sections. */
+.nav, .nav[data-tone], .nav.open { color: var(--ivory); }
+.nav::before, .nav.stuck[data-tone]::before, .nav.open::before {
+  background: #171914f5;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #efeee52b;
+}
+.nav .brand .sil { fill: var(--ivory); }
+.nav .brand .yel, .nav[data-tone=yellow] .yel { fill: var(--acid); }
+.nav .brand .ink { fill: var(--charcoal); }
+.progress { background: var(--acid); }
+.burger { border-color: var(--ivory); }
+.nav nav a[aria-current] { text-decoration-color: var(--acid); }
+.nav nav a:hover, .nav .mini:hover { color: var(--acid); }
+@media (max-width: 1280px) {
+  .nav nav {
+    position: fixed; inset: 0; z-index: -1;
+    display: flex; flex-direction: column; justify-content: safe center;
+    align-items: flex-start; gap: 0; overflow: auto;
+    padding: 82px var(--pad) 30px;
+    background: var(--charcoal); color: var(--ivory);
+    visibility: hidden; opacity: 0;
+    transition: opacity .2s, visibility .2s;
+  }
+  .nav.open nav { visibility: visible; opacity: 1; }
+  .nav nav a { font: 800 clamp(26px, 5svh, 48px)/1.1 var(--display); padding: 5px 0; }
+  .burger { display: block; }
+}
+
+/* The original rocket, orbit canvas, countdown and launch timeline stay active. */
+.stage {
+  background: radial-gradient(ellipse at 76% 26%, #34401e 0%, transparent 42%),
+              linear-gradient(125deg, #20251a, var(--charcoal) 65%);
+  color: var(--ivory);
+}
+.hero { background: var(--charcoal); }
+.whiteout { background: var(--ivory); }
+.orbit { opacity: .55; }
+.form-art {
+  position: absolute; right: 2%; top: 10%;
+  width: min(43vw, 62svh); height: 42svh;
+  object-fit: contain; pointer-events: none;
+  opacity: .9;
+}
+.theme-lockup {
+  position: absolute; z-index: 2; left: var(--pad); top: 17%;
+  pointer-events: none;
+}
+.theme-name {
+  font: 900 clamp(52px, 8.8vw, 150px)/.85 var(--display);
+  font-stretch: 82%;
+  color: var(--ivory);
+}
+.theme-tagline {
+  margin-top: 12px; font: 700 clamp(19px, 2.2vw, 35px)/1.1 var(--text);
+  letter-spacing: -.035em; color: var(--acid);
+}
+.edition {
+  top: 8%; left: var(--pad); width: auto; text-align: left;
+  color: var(--acid); font-size: 13px;
+}
+.title { z-index: 2; color: var(--ivory); }
+.deck { z-index: 4; }
+#sky { z-index: 3; }
+.whiteout { z-index: 5; }
+.pitch p, .when { color: var(--ivory); }
+.units b { color: var(--acid); }
+.units span { color: var(--ivory); }
+.btn, .btn.yellow {
+  border: 1px solid var(--acid); border-radius: 4px;
+  background: var(--acid); color: var(--charcoal);
+  font-weight: 800;
+}
+.btn:hover, .btn.yellow:hover {
+  background: var(--ivory); border-color: var(--ivory); color: var(--charcoal);
+}
+.btn.line, .stage .btn.line {
+  background: transparent; border-color: currentColor; color: inherit;
+}
+.btn.line:hover, .dates .btn.line:hover {
+  background: var(--ivory); border-color: var(--ivory); color: var(--charcoal);
+}
+.registration-status {
+  margin-top: 12px; font-size: 14px; line-height: 1.4; color: inherit;
+}
+.registration-status a { display: inline-block; margin-left: 5px; }
+#registration-options:focus { outline: 2px solid var(--acid); outline-offset: 4px; }
+
+.why-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 38px); margin-top: var(--stack);
+}
+.why-grid article { border-top: 2px solid var(--charcoal); padding: 18px 0 8px; }
+.why-grid article > span { font: 800 25px/1 var(--display); color: var(--olive); }
+.why-grid h3 { margin: 18px 0 8px; }
+.why-grid p { max-width: 40ch; color: var(--soft-ink); }
+.progs div, .progs div:last-child, #people, #people li { border-color: #17191466; }
+.progs div:is(:hover,:focus) { background: #d5fa5130; }
+.part { color: var(--soft-ink); }
+
+/* Posters, speaker portraits and the existing interactive gallery. */
+#posters canvas, #guests article > div, .tile, .strip img {
+  border-radius: 4px;
+}
+#guests article > div { background: #d6dac5; }
+#guests strong, #posters small, #schedule strong { color: var(--olive); }
+.stars svg { filter: drop-shadow(0 8px 10px #0005); }
+.stars svg > path:first-child { fill: #aab68a; }
+.stars .edge { stroke: var(--acid); }
+.stars li:hover svg { filter: drop-shadow(0 0 18px #d5fa5180); }
+.stars li:hover svg path:first-child { fill: var(--acid); }
+#people, #people li { border-color: #efeee54d; }
+#people li:hover b { color: var(--acid); }
+#reach #stats b, #reach #stats li:last-child b { color: var(--acid); }
+#reach #stats small, #reach #stats span { color: var(--ivory); }
+.trail { stroke: var(--acid); }
+.ghost { stroke: #83904e; }
+#stats li .dot { background: var(--charcoal); border-color: var(--acid); }
+#stats li.passed .dot { background: var(--acid); border-color: var(--ivory); }
+.ring { background: var(--charcoal); border-radius: 3px; }
+.ring span:nth-child(even) { color: var(--acid); }
+.tile { border-color: #17191440; }
+.tile.plain { background: var(--charcoal); color: var(--acid); }
+.ask a { color: var(--olive); }
+.arrows button { background: var(--ivory); border-color: var(--charcoal); }
+.arrows button:hover { background: var(--acid); }
+.strip img { background: #343b27; filter: saturate(.7); }
+dialog { background: var(--ivory); }
+#registration-dialog {
+  width: min(480px, calc(100% - 32px)); padding: clamp(22px, 4vw, 40px);
+  border-radius: 4px;
+}
+#registration-dialog h2 { font-size: clamp(30px, 5vw, 48px); }
+#registration-dialog p { margin: 16px 0 22px; }
+#registration-dialog form { margin: 0; }
+#registration-dialog button {
+  position: static; width: auto; height: auto; border-radius: 4px;
+  font-size: 16px; cursor: pointer;
+}
+#bigdate { color: var(--acid); }
+.bulb { filter: drop-shadow(0 0 24px #d5fa5144); }
+.glass { fill: #c8d58f; }
+.lit { fill: var(--acid); }
+.rim { stroke: var(--acid); }
+.social { border-color: #efeee54d; }
+.social a:hover b, .social a:hover strong { color: var(--acid); }
+
+@media (max-width: 760px) {
+  .form-art { top: 13%; right: 1%; width: 42vw; height: 20svh; opacity: .8; }
+  .theme-lockup { top: 17%; }
+  .theme-name { font-size: clamp(39px, 11vw, 75px); }
+  .theme-tagline { margin-top: 7px; font-size: clamp(16px, 4vw, 25px); }
+  .edition { top: 10%; font-size: 11px; }
+  .title { top: 37%; }
+  .why-grid { grid-template-columns: 1fr; gap: 16px; }
+  .why-grid h3 { margin-top: 10px; }
+  .registration-status { font-size: 12px; margin-top: 8px; }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .theme-lockup { top: 15%; }
+  .edition { display: none; }
+  .title { top: 35%; }
+}
+@media (max-width: 760px) and (max-height: 480px) {
+  .theme-lockup { top: 15%; }
+  .theme-name { font-size: 9vw; }
+  .theme-tagline { font-size: 13px; margin-top: 3px; }
+  .form-art { display: none; }
+  .title { top: 36%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero { height: auto; }
+  .stage { min-height: 620px; }
+  .form-art { opacity: .75; }
+}

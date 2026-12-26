@@ -41,12 +41,20 @@
     add(card, 'p', g.about);
     add(card, 'blockquote', '“' + g.quote + '”');
   });
-  const link = $('[data-cta]').cloneNode(true);
-  $('#registration').append(SITE.event.registerUrl ? '' : 'Registration hasn’t opened yet. ', link);
-  if (SITE.event.registerUrl) {
+  const link = document.createElement('a');
+  const registerUrl = SITE.event.registerUrl && /^https:\/\/(?:[a-z0-9-]+\.)?unstop\.com\//i.test(SITE.event.registerUrl) ? SITE.event.registerUrl : '';
+  if (registerUrl) {
+    link.href = registerUrl; link.target = '_blank'; link.rel = 'noopener';
+    link.textContent = 'Register on Unstop';
     const reg = add($('#menu'), 'a', 'Register ↗');
-    reg.href = SITE.event.registerUrl;
+    reg.href = registerUrl; reg.target = '_blank'; reg.rel = 'noopener';
+  } else {
+    $('#registration').append('Unstop registration link coming soon. ');
+    link.href = 'https://www.instagram.com/ecellnitt/';
+    link.target = '_blank'; link.rel = 'noopener';
+    link.textContent = 'Get updates on Instagram';
   }
+  $('#registration').append(link);
   for (const day of [1,2]) {
     const list = add($('#schedule'), 'div');
     add(list,'strong','Day 0' + day);
@@ -69,13 +77,13 @@
     add(card,'p',event.about);
     function paint(x = 0, y = 0) {
       ctx.save();
-      ctx.fillStyle = ['#e9b649','#b7d2e4','#eaa284','#f7d676'][i%4];
+      ctx.fillStyle = ['#d5fa51','#c7d39a','#efeee5','#b2cb48'][i%4];
       ctx.fillRect(0,0,960,540);
       ctx.translate(480,270);
       const ratio = c.clientWidth / c.clientHeight;
       ctx.scale(Math.min(1,ratio*540/960),Math.min(1,960/540/ratio));
       ctx.rotate([-.14,.08,-.06,.12][i%4] + x*.07);
-      ctx.strokeStyle = '#fff9e0';
+      ctx.strokeStyle = '#414a29';
       ctx.lineWidth = 3;
       for (let n=0;n<20;n++) {
         ctx.beginPath();
@@ -87,8 +95,8 @@
       ctx.textBaseline = 'middle';
       const title = event.name.toUpperCase();
       ctx.scale(810/ctx.measureText(title).width,1);
-      ctx.strokeStyle = '#202b40';
-      ctx.fillStyle = '#202b40';
+      ctx.strokeStyle = '#171914';
+      ctx.fillStyle = '#171914';
       ctx.lineWidth = 2;
       for (let row=-2;row<=2;row++) {
         const dy = row*150 + 16 + y*35;

@@ -39,7 +39,19 @@
   $('#social').innerHTML = S.social.map(s =>
     `<li><a href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.count || 'Watch')}</b><strong>${s.count ? `${esc(s.unit)} on ` : 'us on '}${esc(s.name)}</strong><span>${esc(s.handle)}</span></a></li>`).join('');
 
-  if (S.event.registerUrl) $$('[data-cta]').forEach(a => { a.href = S.event.registerUrl; a.textContent = 'Register for E-Summit ’27'; });
+  const registerUrl = S.event.registerUrl && /^https:\/\/(?:[a-z0-9-]+\.)?unstop\.com\//i.test(S.event.registerUrl) ? S.event.registerUrl : '';
+  $$('[data-register]').forEach(a => {
+    a.href = registerUrl || '#registration-options';
+    if (registerUrl) { a.target = '_blank'; a.rel = 'noopener'; }
+    else a.addEventListener('click', e => {
+      const dialog = $('#registration-dialog');
+      if (dialog && typeof dialog.showModal === 'function') {
+        e.preventDefault();
+        dialog.showModal();
+      }
+    });
+  });
+  if (registerUrl) $('[data-registration-status]').textContent = 'Registration is open on Unstop.';
 
   /* ---------- Dates and countdown ---------- */
   const start = S.event.start ? new Date(S.event.start) : null;
@@ -161,6 +173,7 @@
     : $('#about').scrollIntoView();
 
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    if (e.defaultPrevented) return;
     const id = a.getAttribute('href'), target = $(id);
     if (nav.classList.contains('open')) menu(false);
     if (!lenis || !target) return;
@@ -189,7 +202,7 @@
     .to('.word .l', { xPercent: -5, duration: .5, ease: 'power2.in' }, .12)
     .to('.word .r,.word .yr', { x: () => innerWidth * .05, duration: .5, ease: 'power2.in' }, .12)
     .to('.slot svg', { y: () => -innerHeight * 1.3, duration: .5, ease: 'power2.in' }, .1)
-    .to('.deck,.edition', { autoAlpha: 0, y: -30, duration: .16 }, .2)
+    .to('.deck,.edition,.theme-lockup,.form-art', { autoAlpha: 0, y: -30, duration: .16 }, .2)
     .to('.whiteout', { opacity: 1, duration: .14 }, .66)
     .to({}, { duration: .2 }, .8);
 

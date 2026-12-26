@@ -10,6 +10,14 @@ Double-click `index.html`. Or, for a local server: `python -m http.server 8000`,
 ## Edit the content
 Almost everything is in **`js/content.js`**: dates, registration link, numbers, speakers, sponsors, photos and social counts. Change it, save, refresh. The E-Cell introduction is in `index.html`.
 
+## ALTERITY theme
+
+The charcoal, lime and ivory visual layer lives in `css/alterity.css`. It loads after the original styles so the existing scroll, WebGL, countdown, gallery and reduced-motion behavior remains available. The original animation hooks and content are retained in `index.html` and the JavaScript files.
+
+The page follows Hero & Registration, About & Theme, Why Attend, Flagship Events, 2027 Speaker Lineup, Past Speakers, Impact, Sponsors, Highlights, and FAQ & Contact. The existing dates, location, social links and footer follow the FAQ.
+
+To open registration, paste the full HTTPS Unstop event URL into `event.registerUrl` in `js/content.js`. The hero and dates buttons then open that URL in a new tab. Until then, they show a coming-soon dialog with an Instagram updates link.
+
 Before going live:
 - [ ] Replace the fictional guests, quotes and sample events in `js/content.js`. Use a separate photo path per guest and remove `panel`, which only crops the sample triptych. The schedule uses each event's day and time in array order.
 - [ ] Set `preview: false` when both lists have been confirmed. Update the FAQ in `index.html` to match.

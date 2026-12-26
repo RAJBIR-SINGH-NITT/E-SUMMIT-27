@@ -21,8 +21,8 @@ window.SITE = {
     start: '2027-02-05T09:00:00+05:30',   // 5 Feb, 9 am. Change the time once the schedule is out.
     end:   '2027-02-06T18:00:00+05:30',
     tentative: false,
-    // Paste the registration link when it opens. Until then the main
-    // button sends people to Instagram.
+    // Paste the HTTPS Unstop event URL when it opens.
+    // Until then, registration shows a coming-soon dialog.
     registerUrl: ''
   },
 
