@@ -55,8 +55,8 @@ h2 { text-wrap: balance; }
 .nav .brand .sil { fill: var(--ivory); }
 .nav .brand .yel, .nav[data-tone=yellow] .yel { fill: var(--acid); }
 .nav .brand .ink { fill: var(--charcoal); }
-.nav .brand img { display: block; height: 50px; width: auto; border-radius: 3px; }
-footer img { object-fit: contain; }
+.nav .brand img { display: block; height: 54px; width: auto; }
+footer img { width: auto; height: 84px; }
 .dates .dgrid { position: relative; }
 .dates #bulb {
   position: static; width: 100%; height: auto; max-height: 55svh;
@@ -238,7 +238,7 @@ dialog { background: var(--ivory); }
 .social a:hover b, .social a:hover strong { color: var(--acid); }
 
 @media (max-width: 760px) {
-  .nav .brand img { height: 44px; }
+  .nav .brand img { height: 48px; }
   .form-art { top: 13%; right: 1%; width: 42vw; height: 20svh; opacity: .8; }
   .theme-lockup { top: 17%; }
   .theme-name { font-size: clamp(39px, 11vw, 75px); }
