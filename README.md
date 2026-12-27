@@ -10,7 +10,7 @@ Double-click `index.html`. Or, for a local server: `python -m http.server 8000`,
 ## Edit the content
 Almost everything is in **`js/content.js`**: dates, registration link, numbers, speakers, sponsors, photos and social counts. Change it, save, refresh. The E-Cell introduction is in `index.html`.
 
-When you change a file in `js/` or `css/`, also change every `?v=27dec3` in `index.html` to a new value (for example `?v=28dec`). Otherwise people who visited recently can get old and new files mixed for about 10 minutes.
+When you change a file in `js/` or `css/`, also change every `?v=27dec4` in `index.html` to a new value (for example `?v=28dec`). Otherwise people who visited recently can get old and new files mixed for about 10 minutes.
 
 ## ALTERITY theme
 
@@ -22,7 +22,6 @@ To open registration, paste the full HTTPS Unstop event URL into `event.register
 
 Before the summit:
 - [ ] Add confirmed 2027 speakers to `guests` and confirmed events to `events` in `js/content.js` (each has an example line). The “to be announced” text disappears by itself. Update the FAQ in `index.html` to match.
-- [ ] Add photos for the past speakers who still show initials
 - [ ] Set the exact opening time in `event` (it assumes 9 am on 5 February)
 - [ ] Add `registerUrl` when registration opens (every main button switches over by itself)
 - [ ] Put event photos in `assets/photos/`, update each `src`, set `photosAreReal: true`
