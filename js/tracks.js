@@ -48,6 +48,27 @@
     ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" width="620" height="620">`
     : `<span aria-hidden="true">${esc(initials(p.name))}</span>`}</div><b>${esc(p.name)}</b><p>${esc(p.role)}</p>${p.year ? `<small>E-Summit ${esc(p.year)}</small>` : ''}</li>`;
   $('#past').innerHTML = S.speakers.map(card).join('');
+  const pastView = $('#past').closest('.run-view');
+  const pastFaces = $$('#past .person');
+  let pastFrame = 0;
+  function lightPastSpeakers() {
+    pastFrame = 0;
+    const view = pastView.getBoundingClientRect();
+    const nav = $('#nav').getBoundingClientRect().bottom;
+    pastFaces.forEach(person => {
+      const face = $('.face', person).getBoundingClientRect();
+      const visible = face.right > Math.max(0, view.left) && face.left < Math.min(innerWidth, view.right)
+        && face.bottom > Math.max(nav, view.top) && face.top < Math.min(innerHeight, view.bottom);
+      person.classList.toggle('is-offscreen', !visible);
+    });
+  }
+  function schedulePastLights() {
+    if (!pastFrame) pastFrame = requestAnimationFrame(lightPastSpeakers);
+  }
+  addEventListener('scroll', schedulePastLights, { passive: true });
+  addEventListener('resize', schedulePastLights);
+  pastView.addEventListener('scroll', schedulePastLights, { passive: true });
+  schedulePastLights();
 
   /* ---------- 2027 lineup: a hall of pillars that hides the speakers (js/arcade.js), until there are names ---------- */
   const lineup = $('#lectures');
@@ -154,6 +175,7 @@
       const go = (r.travel + r.hold) * state.p, wait = r.hold ? gsap.utils.clamp(0, r.hold, go - hall.stop) : 0;
       r.x = go - wait;
       gsap.set(r.track, { x: -r.x });
+      if (r.track.id === 'past') schedulePastLights();
       if (r.hold) {
         hall.state.x = r.x; hall.state.flip = wait / r.hold;
         gsap.set(hall.head, { x: hall.phone ? 0 : -r.x });

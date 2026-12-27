@@ -110,8 +110,14 @@ main > section#speakers h2 { color: var(--charcoal); }
 #speakers.past .section-index { color: var(--olive); }
 .past .run-track, .lineup .run-track { gap: clamp(16px, 2vw, 34px); align-items: center; }
 .person { width: min(76vw, 47svh, 460px); }
-.sideways .person:nth-child(even) { transform: translateY(3.4svh); }
-.sideways .person:nth-child(odd) { transform: translateY(-1.4svh); }
+.past .run-track { align-items: flex-start; }
+.sideways .lineup .person:nth-child(even) { transform: translateY(3.4svh); }
+.sideways .lineup .person:nth-child(odd) { transform: translateY(-1.4svh); }
+.past .face { transition: filter .3s ease; }
+.past .person.is-offscreen .face { filter: brightness(.3); }
+@media (prefers-reduced-motion: reduce) {
+  .past .face { transition: none; }
+}
 .face {
   aspect-ratio: 1; overflow: hidden; background: var(--acid);
   clip-path: polygon(0 0, 100% 0, 100% 84%, 84% 100%, 0 100%);
