@@ -59,13 +59,13 @@ h2 { text-wrap: balance; }
 footer img { object-fit: contain; }
 .dates .dgrid { position: relative; }
 .dates #bulb {
-  position: absolute; width: 1px; height: 1px;
-  overflow: hidden; clip-path: inset(50%); pointer-events: none;
+  position: static; width: 100%; height: auto; max-height: 55svh;
+  overflow: visible; clip-path: none; pointer-events: auto;
+  filter: drop-shadow(0 0 28px #efb90055);
 }
-.footer-logo {
-  display: block; width: min(100%, 280px); max-height: 42svh;
-  height: auto; object-fit: contain; justify-self: center; border-radius: 4px;
-}
+.dates .glass { fill: #efb900; }
+.dates .lit { fill: url(#light); }
+.dates .rim { stroke: #efb900; }
 .stars svg { aspect-ratio: 190 / 220; overflow: hidden; }
 .stars svg image { filter: none; }
 .progress { background: var(--acid); }
