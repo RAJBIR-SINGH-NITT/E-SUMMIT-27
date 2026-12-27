@@ -57,8 +57,9 @@
     const nav = $('#nav').getBoundingClientRect().bottom;
     pastFaces.forEach(person => {
       const face = $('.face', person).getBoundingClientRect();
-      const visible = face.right > Math.max(0, view.left) && face.left < Math.min(innerWidth, view.right)
-        && face.bottom > Math.max(nav, view.top) && face.top < Math.min(innerHeight, view.bottom);
+      // Reveal only when the entire portrait fits inside the visible frame.
+      const visible = face.left >= Math.max(0, view.left) && face.right <= Math.min(innerWidth, view.right)
+        && face.top >= Math.max(nav, view.top) && face.bottom <= Math.min(innerHeight, view.bottom);
       person.classList.toggle('is-offscreen', !visible);
     });
   }
