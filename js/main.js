@@ -16,9 +16,12 @@
   const base = $('.bulb .base').getAttribute('d'), sil = $('#glass path').getAttribute('d');
   const initials = n => n.split(' ').map(w => w[0]).join('');
   $('#stars').innerHTML = S.speakers.filter(p => p.featured).map((p,i) =>
-    `<li><svg viewBox="92 14 190 282" ${p.photo ? `role="img" aria-label="${esc(p.name)}"` : 'aria-hidden="true"'}><path d="${sil}"/>${p.photo
-      ? `<g clip-path="url(#glass)"><image href="${esc(p.photo)}" x="96" y="20" width="182" height="218" preserveAspectRatio="xMidYMin slice"/></g><path class="edge" d="${sil}"/>`
-      : `<text x="187" y="156" text-anchor="middle">${esc(initials(p.name))}</text>`}<path d="${base}"/></svg><b>${esc(p.name)}</b><p>${say(p.role)}<small>E-Summit ${esc(p.year)}</small></p></li>`).join('');
+    `<li><svg viewBox="0 0 190 220" role="img" aria-label="${esc(p.name)}">
+      <defs><clipPath id="speaker-frame-${i}"><rect width="190" height="220" rx="18"/></clipPath></defs>
+      <g clip-path="url(#speaker-frame-${i})">${p.photo
+        ? `<image href="${esc(p.photo)}" width="190" height="220" preserveAspectRatio="xMidYMin slice"/>`
+        : `<text x="95" y="125" text-anchor="middle">${esc(initials(p.name))}</text>`}</g>
+    </svg><b>${esc(p.name)}</b><p>${say(p.role)}<small>E-Summit ${esc(p.year)}</small></p></li>`).join('');
 
   $('#people').innerHTML = S.speakers.filter(p => !p.featured).map(p =>
     `<li><b>${esc(p.name)}</b><p>${say(p.role)}<small>E-Summit ${esc(p.year)}</small></p></li>`).join('');

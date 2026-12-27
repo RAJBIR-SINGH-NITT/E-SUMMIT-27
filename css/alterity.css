@@ -55,6 +55,10 @@ h2 { text-wrap: balance; }
 .nav .brand .sil { fill: var(--ivory); }
 .nav .brand .yel, .nav[data-tone=yellow] .yel { fill: var(--acid); }
 .nav .brand .ink { fill: var(--charcoal); }
+.nav .brand img { display: block; height: 50px; width: auto; border-radius: 3px; }
+footer img { object-fit: contain; }
+.stars svg { aspect-ratio: 190 / 220; overflow: hidden; }
+.stars svg image { filter: none; }
 .progress { background: var(--acid); }
 .burger { border-color: var(--ivory); }
 .nav nav a[aria-current] { text-decoration-color: var(--acid); }
@@ -228,6 +232,7 @@ dialog { background: var(--ivory); }
 .social a:hover b, .social a:hover strong { color: var(--acid); }
 
 @media (max-width: 760px) {
+  .nav .brand img { height: 44px; }
   .form-art { top: 13%; right: 1%; width: 42vw; height: 20svh; opacity: .8; }
   .theme-lockup { top: 17%; }
   .theme-name { font-size: clamp(39px, 11vw, 75px); }

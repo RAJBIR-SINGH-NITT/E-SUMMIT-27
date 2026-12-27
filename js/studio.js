@@ -2,7 +2,7 @@
   const $ = q => document.querySelector(q);
   const all = q => [...document.querySelectorAll(q)];
   const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for (const svg of all('#stars svg, #bulb')) {
+  for (const svg of all('#bulb')) {
     const lens = $('#glass path').cloneNode();
     lens.setAttribute('fill','url(#lens)');
     svg.append(lens);
