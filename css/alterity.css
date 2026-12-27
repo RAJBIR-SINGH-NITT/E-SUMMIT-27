@@ -24,6 +24,8 @@ main > :is(#speakers, #reach, .dates) { background: var(--charcoal); color: var(
 main :is(#speakers, #reach, .dates) h2 { color: var(--ivory); }
 main #about::before, main #dates::before { display: none; }
 main #about { margin-top: 0; }
+#about .cols { display: block; }
+#about .lead { max-width: 68ch; }
 main > section:not(.hero) { padding-block: var(--section-space); }
 .section-index {
   font: 700 13px/1.4 var(--text);
