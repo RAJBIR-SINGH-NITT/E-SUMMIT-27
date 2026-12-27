@@ -43,6 +43,7 @@
       shape.quadraticCurveTo(-.08,.08,0,1);
       const spark = mesh(stars,new T.ShapeGeometry(shape),new T.MeshBasicMaterial({color:i%3?0xfffdf1:ink}));
       spark.position.set(Math.sin(i*18)*4.6,Math.cos(i*4)*3.1,0);
+      spark.visible = !(spark.position.x<-3.5 && spark.position.y>-1.2);   // keep clear of the theme text
       spark.scale.setScalar(.045+.085*(i%4)/3);
     }
     return (t,w) => {
@@ -56,7 +57,7 @@
         line.rotation.z = (i-1)*.19+Math.sin(t*.22)*.035;
       });
       planets.forEach((planet,i)=>{
-        const theta = [2.34,.64,w<9?4.37:2.92][i]+Math.sin(t*.18+i)*.1+pointer.x*.16+launch*1.6;
+        const theta = [w<9?3.75:1.62,.64,w<9?4.37:2.92][i]+Math.sin(t*.18+i)*.1+pointer.x*.16+launch*1.6;
         const line = lines[i===2?0:1];
         planet.position.set(Math.cos(theta)*line.scale.x,Math.sin(theta)*line.scale.y,.4).applyEuler(line.rotation);
         planet.rotation.z = .3 + pointer.x*.65 + t*.08;
