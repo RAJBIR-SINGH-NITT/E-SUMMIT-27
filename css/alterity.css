@@ -90,7 +90,9 @@ h2 { text-wrap: balance; }
   opacity: .9;
   transform-origin: center;
   backface-visibility: hidden;
+  background: url("../assets/globe-fallback.svg") center / contain no-repeat;
 }
+.form-art.globe-ready { background: none; }
 @media (prefers-reduced-motion: no-preference) {
   .form-art {
     animation: alterity-sculpture 7s ease-in-out infinite;
@@ -98,11 +100,11 @@ h2 { text-wrap: balance; }
   }
   @keyframes alterity-sculpture {
     0%, 100% {
-      transform: perspective(850px) translateY(0) rotateX(5deg) rotateY(-12deg) rotateZ(-4deg);
+      transform: translateY(0);
       filter: drop-shadow(0 8px 12px #a4bd3926);
     }
     50% {
-      transform: perspective(850px) translateY(-9px) rotateX(-9deg) rotateY(14deg) rotateZ(4deg);
+      transform: translateY(-9px);
       filter: drop-shadow(0 10px 20px #d5fa5159);
     }
   }
