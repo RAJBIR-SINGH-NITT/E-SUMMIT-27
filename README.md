@@ -10,7 +10,7 @@ Double-click `index.html`. Or, for a local server: `python -m http.server 8000`,
 ## Edit the content
 Almost everything is in **`js/content.js`**: dates, registration link, numbers, speakers, sponsors, photos and social counts. Change it, save, refresh. The E-Cell introduction is in `index.html`.
 
-When you change a file in `js/` or `css/`, also change every `?v=27dec4` in `index.html` to a new value (for example `?v=28dec`). Otherwise people who visited recently can get old and new files mixed for about 10 minutes.
+When you change a file in `js/` or `css/`, also change every `?v=27dec5` in `index.html` to a new value (for example `?v=28dec`). Otherwise people who visited recently can get old and new files mixed for about 10 minutes.
 
 ## ALTERITY theme
 
