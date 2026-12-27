@@ -12,20 +12,6 @@
   $('#stats').innerHTML = S.reach.map(r =>
     `<li><i class="dot"></i><b data-n="${r.value}" data-x="${esc(r.suffix)}">${indian(r.value)}${esc(r.suffix)}</b><span>${say(r.label)}</span>${r.note ? `<small>${say(r.note)}</small>` : ''}</li>`).join('');
 
-  // The four bulbs reuse the logo's outline (#glass) and base from the big bulb at the end
-  const base = $('.bulb .base').getAttribute('d'), sil = $('#glass path').getAttribute('d');
-  const initials = n => n.split(' ').map(w => w[0]).join('');
-  $('#stars').innerHTML = S.speakers.filter(p => p.featured).map((p,i) =>
-    `<li><svg viewBox="0 0 190 220" role="img" aria-label="${esc(p.name)}">
-      <defs><clipPath id="speaker-frame-${i}"><rect width="190" height="220" rx="18"/></clipPath></defs>
-      <g clip-path="url(#speaker-frame-${i})">${p.photo
-        ? `<image href="${esc(p.photo)}" width="190" height="220" preserveAspectRatio="xMidYMin slice"/>`
-        : `<text x="95" y="125" text-anchor="middle">${esc(initials(p.name))}</text>`}</g>
-    </svg><b>${esc(p.name)}</b><p>${say(p.role)}<small>E-Summit ${esc(p.year)}</small></p></li>`).join('');
-
-  $('#people').innerHTML = S.speakers.filter(p => !p.featured).map(p =>
-    `<li><b>${esc(p.name)}</b><p>${say(p.role)}<small>E-Summit ${esc(p.year)}</small></p></li>`).join('');
-
   const third = Math.ceil(S.sponsors.length / 3);
   $('#rings').innerHTML = [0, 1, 2].map(i => {
     const cards = S.sponsors.slice(i * third, (i + 1) * third).map(s =>
@@ -168,8 +154,10 @@
   tone();
 
 
+  // About starts lower and rises during the launch, so aim for where it will end up
+  const lifted = el => el.id === 'about' && window.gsap ? -gsap.getProperty(el, 'y') : 0;
   $('#launch').onclick = () => lenis
-    ? lenis.scrollTo('#about', { duration: 2.8, offset: 0, easing: t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2 })
+    ? lenis.scrollTo('#about', { duration: 2.8, offset: lifted($('#about')), easing: t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2 })
     : $('#about').scrollIntoView();
 
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
@@ -178,7 +166,7 @@
     if (nav.classList.contains('open')) menu(false);
     if (!lenis || !target) return;
     e.preventDefault();
-    lenis.scrollTo(id === '#top' ? 0 : target, { duration: 1.4, offset: 0 });
+    lenis.scrollTo(id === '#top' ? 0 : target, { duration: 1.4, offset: id === '#top' ? 0 : lifted(target) });
   }));
 
   if (calm || !window.gsap) {
@@ -203,8 +191,8 @@
     .to('.word .r,.word .yr', { x: () => innerWidth * .05, duration: .5, ease: 'power2.in' }, .12)
     .to('.slot svg', { y: () => -innerHeight * 1.3, duration: .5, ease: 'power2.in' }, .1)
     .to('.deck,.edition,.theme-lockup,.form-art', { autoAlpha: 0, y: -30, duration: .16 }, .2)
-    .to('.whiteout', { opacity: 1, duration: .14 }, .66)
-    .to({}, { duration: .2 }, .8);
+    .fromTo('#about', { y: () => innerHeight * .32 }, { y: 0, duration: .62, ease: 'power1.inOut' }, .3)
+    .to('.whiteout', { opacity: .55, duration: .3 }, .7);   // the About section slides up over the smoke
 
   // Reach
   ScrollTrigger.create({ trigger: '#reach', start: 'top 75%', end: 'bottom 32%', scrub: .45, animation: gsap.to({ k: 0 }, { k: 1, ease: 'sine.inOut', onUpdate() { fly(this.targets()[0].k); } }) });

@@ -73,7 +73,7 @@
   }
   const IDLE = 34, vapour = Array.from({ length: IDLE }, (_, i) => ({ side: i % 2 ? 1 : -1, off: rnd(), rate: .07 + rnd() * .06, far: .5 + rnd() * 1.3, lift: rnd() * .3, s: .1 + rnd() * .13, z: (rnd() - .35) * .9 }));
   const smokeMat = toon('#fffdf6', '#e5c9ad', { edge: -.2 });
-  const cloud = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, innerWidth<760 ? 1 : 3), smokeMat, puffs.length + IDLE);
+  const cloud = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, innerWidth<760 ? 3 : 4), smokeMat, puffs.length + IDLE);
   cloud.frustumCulled = false; scene.add(cloud);
 
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => 1 - Math.pow(1 - x, 3);
@@ -127,7 +127,7 @@
       cloud.setMatrixAt(i++, M.compose(V, Q, K));
     }
     cloud.instanceMatrix.needsUpdate = true;
-    smokeMat.uniforms.wash.value = clamp((p - .56) / .16);
+    smokeMat.uniforms.wash.value = clamp((p - .66) / .34) * .7;
     gl.render(scene, cam);
   }
 

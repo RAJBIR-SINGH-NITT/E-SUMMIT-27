@@ -213,12 +213,9 @@ footer img { object-fit: contain; }
   font-size: clamp(18px, 1.5vw, 23px); color: var(--soft-ink);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero { height: 155svh; }
-  main #about { margin-top: -12svh; }
-}
-@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
-  .hero { height: 145svh; }
-  main #about { margin-top: -8svh; }
+  .hero { height: 150svh; }
+  /* Rides up over the smoke while the rocket is still leaving */
+  main > section#about { margin-top: -78svh; padding-top: 13svh; background: linear-gradient(transparent, var(--ivory) 17svh); }
 }
 dialog { background: var(--ivory); }
 #registration-dialog {
