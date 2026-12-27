@@ -31,7 +31,7 @@
   }).join('');
 
   $('#strip').innerHTML = S.photos.map(p =>
-    `<li><img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy" width="800" height="600"><p>${esc(p.caption)}</p></li>`).join('');
+    `<li><img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy" width="800" height="600"></li>`).join('');
   $('#photonote').hidden = S.photosAreReal;
 
   $('#social').innerHTML = S.social.map(s =>

@@ -78,7 +78,9 @@ window.SITE = {
     { src: 'assets/photos/pitch.svg',    caption: 'Breakthrough, the startup pitchfest' },
     { src: 'assets/photos/hack.svg',     caption: 'Pitchers, the 36-hour hackathon' },
     { src: 'assets/photos/workshops.jpg', caption: 'Workshops' },
-    { src: 'assets/photos/opening-day.jpg',    caption: 'Opening day' }
+    { src: 'assets/photos/opening-day.jpg',    caption: 'Opening day' },
+    { src: 'assets/photos/summit-group.png', caption: 'E-Summit group photograph' },
+    { src: 'assets/photos/summit-panel.png', caption: 'E-Summit panel discussion' }
   ],
 
   // count: leave '' to show the link without a number.

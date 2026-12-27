@@ -163,10 +163,15 @@
     const rects = [...strip.children].map(el => el.getBoundingClientRect());
     rects.forEach((r,i) => {
       const d = Math.max(-1,Math.min(1,(r.left-parseFloat(getComputedStyle(strip).paddingLeft))/r.width));
-      strip.children[i].firstChild.style.transform = 'perspective(1200px) rotateY('+(-16*d)+'deg) scale('+(1-.11*Math.abs(d))+')';
+      const vertical = Math.max(-1, Math.min(1, (r.top + r.height/2 - innerHeight/2) / (innerHeight/2)));
+      strip.children[i].firstChild.style.transform = 'perspective(1200px) rotateY('+(-16*d)+'deg) rotateX('+(vertical*8)+'deg) rotateZ('+(vertical*2)+'deg) scale('+(1-.11*Math.abs(d))+')';
     });
   }
   strip.onscroll = depth;
+  let depthFrame = 0;
+  addEventListener('scroll', () => {
+    if (!depthFrame) depthFrame = requestAnimationFrame(() => { depthFrame = 0; depth(); });
+  }, { passive: true });
   addEventListener('resize',depth);
   depth();
   if (window.gsap && window.ScrollTrigger) {
