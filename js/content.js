@@ -6,6 +6,8 @@ window.SITE = {
   // 2027 speakers. While this is empty the page says "to be announced".
   // Example: { name: 'Full name', role: 'Founder, Company', photo: 'assets/speakers/file.jpg' }
   guests: [],
+  // Set to false to hide the whole 2027 lineup section until names are final.
+  showLineup: true,
 
   // 2027 events, in the order they happen. They appear as stops on the timeline.
   // While this is empty the page says "to be announced".
