@@ -175,3 +175,13 @@ html:not(.sideways) .box { height: 180px; }
   .box svg { width: 36px; top: 30px; }
   .box h3 { font-size: 19px; }
 }
+
+/* Hero: the line above the buttons */
+.pitch .hook {
+  margin-bottom: 8px; font: 850 clamp(23px, 2.1vw, 34px)/1.08 var(--display); font-stretch: 82%;
+  text-wrap: balance;
+}
+@media (max-width: 760px) and (max-height: 800px) { .pitch .hook + p { display: none; } .pitch .hook { margin-bottom: 14px; } }
+@media (max-width: 760px) and (min-height: 620px) and (max-height: 700px) {
+  .pitch .hook { display: block; white-space: nowrap; font-size: min(5vw, 21px); font-stretch: 72%; margin-bottom: 10px; }
+}
