@@ -3,9 +3,13 @@
    Save it, refresh the page, done. No build step.
 ------------------------------------------------------------------- */
 window.SITE = {
-  // Replace each photo with a single portrait and remove panel. Switch preview off after confirmation.
-  preview: true,
+  // 2027 speakers. While this is empty the page says "to be announced".
+  // Example: { name: 'Full name', role: 'Founder, Company', photo: 'assets/speakers/file.jpg' }
   guests: [],
+
+  // 2027 events, in the order they happen. They appear as stops on the timeline.
+  // While this is empty the page says "to be announced".
+  // Example: { day: 1, time: '10:00', name: 'Event name', about: 'One line about it.' }
   events: [],
 
   event: {
@@ -26,19 +30,18 @@ window.SITE = {
     { value: 141739, suffix: '',  label: 'impressions for E-Summit ’26', note: 'on Unstop' }
   ],
 
-  // featured: true puts a speaker in the big light bulbs at the top.
-  // photo: put the picture in assets/speakers and write its path, e.g.
-  // photo: 'assets/speakers/yashish-dahiya.jpg'. A portrait with the face near the
-  // top works best. While it is empty, the bulb shows their initials.
+  // Every speaker gets the same card. photo: put the picture in assets/speakers
+  // and write its path, e.g. photo: 'assets/speakers/yashish-dahiya.jpg'.
+  // Square pictures fit best. Without a photo the card shows their initials.
   speakers: [
-    { name: 'Yashish Dahiya',         role: 'Co-founder, Policybazaar',                  year: '2024', featured: true, photo: 'assets/speakers/yashish-dahiya.jpg' },
-    { name: 'Satya Chakravarthy',     role: 'Co-founder, Agnikul Cosmos',                year: '2022–23', featured: true, photo: 'assets/speakers/satya-chakravarthy.jpg' },
-    { name: 'Ravi Garikipati',        role: 'Former CTO, Flipkart',                      year: '2020', featured: true, photo: 'assets/speakers/ravi-garikipati.jpg' },
-    { name: 'Shikhar Goel',           role: 'CTO, GeeksforGeeks',                        year: '2022–23', featured: true, photo: 'assets/speakers/shikhar-goel.jpg' },
+    { name: 'Yashish Dahiya',         role: 'Co-founder, Policybazaar',                  year: '2024', photo: 'assets/speakers/yashish-dahiya.jpg' },
     { name: 'Apoorv Bajaj',           role: 'Executive President, Bajaj Corporation',    year: '2020' },
-    { name: 'Vivek Atray',            role: 'Ex-IAS officer, author and TEDx speaker',   year: '2020' },
+    { name: 'Satya Chakravarthy',     role: 'Co-founder, Agnikul Cosmos',                year: '2022–23', photo: 'assets/speakers/satya-chakravarthy.jpg' },
     { name: 'Sandeep Das',            role: 'Consultant and bestselling business author', year: '2022–23' },
     { name: 'Pratik Shah',            role: 'CEO, Specsmakers',                          year: '2022–23' },
+    { name: 'Ravi Garikipati',        role: 'Former CTO, Flipkart',                      year: '2020', photo: 'assets/speakers/ravi-garikipati.jpg' },
+    { name: 'Vivek Atray',            role: 'Ex-IAS officer, author and TEDx speaker',   year: '2020' },
+    { name: 'Shikhar Goel',           role: 'CTO, GeeksforGeeks',                        year: '2022–23', photo: 'assets/speakers/shikhar-goel.jpg' },
     { name: 'Navneet Misra',          role: 'Serial entrepreneur, NIT Trichy class of 2007', year: '2024' },
     { name: 'Srinivasan Sundarrajan', role: 'Former Director, NIT Trichy',               year: '2020, 2024' }
   ],

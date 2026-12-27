@@ -14,13 +14,13 @@ Almost everything is in **`js/content.js`**: dates, registration link, numbers, 
 
 The charcoal, lime and ivory visual layer lives in `css/alterity.css`. It loads after the original styles so the existing scroll, WebGL, countdown, gallery and reduced-motion behavior remains available. The original animation hooks and content are retained in `index.html` and the JavaScript files.
 
-The page follows Hero & Registration, About & Theme, Why Attend, Flagship Events, 2027 Speaker Lineup, Past Speakers, Impact, Sponsors, Highlights, and FAQ & Contact. The existing dates, location, social links and footer follow the FAQ.
+The page follows Hero & Registration, About & Theme, Flagship Events, 2027 Speaker Lineup, Past Speakers, Why Attend, Impact, Sponsors, Highlights, and FAQ & Contact. The existing dates, location, social links and footer follow the FAQ.
 
 To open registration, paste the full HTTPS Unstop event URL into `event.registerUrl` in `js/content.js`. The hero and dates buttons then open that URL in a new tab. Until then, they show a coming-soon dialog with an Instagram updates link.
 
 Before the summit:
-- [ ] Replace the fictional guests, quotes and sample events in `js/content.js`. Use a separate photo path per guest and remove `panel`, which only crops the sample triptych. The schedule uses each event's day and time in array order.
-- [ ] Set `preview: false` when both lists have been confirmed. Update the FAQ in `index.html` to match.
+- [ ] Add confirmed 2027 speakers to `guests` and confirmed events to `events` in `js/content.js` (each has an example line). The “to be announced” text disappears by itself. Update the FAQ in `index.html` to match.
+- [ ] Add photos for the past speakers who still show initials
 - [ ] Set the exact opening time in `event` (it assumes 9 am on 5 February)
 - [ ] Add `registerUrl` when registration opens (every main button switches over by itself)
 - [ ] Put event photos in `assets/photos/`, update each `src`, set `photosAreReal: true`
@@ -39,10 +39,12 @@ GitHub Pages is configured under Settings → Pages → Deploy from a branch →
 | `js/main.js` | Countdown, scroll motion, menu |
 | `js/launch.js` | The 3D rocket and smoke |
 | `js/scenes.js` | Orbits, exploded model, and globe |
-| `js/studio.js` | Guest portraits, canvas posters, programme, navigation and gallery |
+| `js/tracks.js` | Event timeline, 2027 lineup and past speakers: the three pinned sections that move sideways |
+| `js/studio.js` | Navigation, progress bar and gallery |
 | `css/studio.css` | Matte palette, responsive layout and motion styles |
 | `css/style.css` | Base styling |
 | `css/alterity.css` | ALTERITY palette and visual styling |
+| `css/tracks.css` | Styling for the three sideways sections |
 | `assets/` | Logo (redrawn as SVG), photos, share image |
 | `vendor/` | GSAP 3.15, ScrollTrigger, Lenis 1.3, Three.js r159 |
 

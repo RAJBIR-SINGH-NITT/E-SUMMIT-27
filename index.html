@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/studio.css">
 <link rel="stylesheet" href="css/alterity.css">
+<link rel="stylesheet" href="css/tracks.css">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -87,27 +88,37 @@
   </div>
 </section>
 
-<section id="events" data-tone="white">
-  <p class="section-index">03 / Flagship Events &amp; Competitions</p>
-  <h2>Events</h2>
-  <p class="announcement-status">Events and schedule to be announced.</p>
-  <div id="posters" hidden></div>
-  <h3 id="schedule-title" hidden>Two-day schedule</h3>
-  <div id="schedule" hidden></div>
+<!-- These three sections pin to the screen and move sideways as you scroll (js/tracks.js) -->
+<section class="run road" id="events" data-tone="yellow">
+  <div class="run-pin">
+    <div class="run-head">
+      <p class="section-index">03 / Flagship Events &amp; Competitions</p>
+      <h2>Events</h2>
+      <p class="run-note" data-tba="events">Events and schedule to be announced.</p>
+    </div>
+    <div class="run-view"><ol class="run-track" id="road"></ol></div>
+  </div>
 </section>
 
-<section id="lectures" data-tone="white">
-  <p class="section-index">04 / 2027 Speaker Lineup</p>
-  <h2>2027 Speaker Lineup</h2>
-  <p class="announcement-status">2027 speaker lineup to be announced.</p>
-  <div id="guests" hidden></div>
+<section class="run lineup" id="lectures" data-tone="black">
+  <div class="run-pin">
+    <div class="run-head">
+      <p class="section-index">04 / 2027 Speaker Lineup</p>
+      <h2>2027 speaker lineup</h2>
+      <p class="run-note" data-tba="guests">2027 speaker lineup to be announced.</p>
+    </div>
+    <div class="run-view"><ul class="run-track" id="lineup"></ul></div>
+  </div>
 </section>
 
-<section class="speakers" id="speakers" data-tone="black">
-  <p class="section-index">05 / Past Speakers</p>
-  <h2>They have spoken here</h2>
-  <ul class="stars" id="stars"></ul>
-  <ol id="people"></ol>
+<section class="run past" id="speakers" data-tone="white">
+  <div class="run-pin">
+    <div class="run-head">
+      <p class="section-index">05 / Past Speakers</p>
+      <h2>They have spoken here</h2>
+    </div>
+    <div class="run-view"><ul class="run-track" id="past"></ul></div>
+  </div>
 </section>
 
 <section id="why-attend" class="why" data-tone="white">
@@ -193,10 +204,10 @@
     <svg class="bulb" id="bulb" viewBox="92 14 190 282" role="img" aria-label="E-Cell light bulb and rocket logo">
       <defs>
         <radialGradient id="light" cx=".4" cy=".38" r=".66">
-          <stop stop-color="#fff5bd"/><stop offset=".67" stop-color="#ffcb64"/><stop offset="1" stop-color="#cb7741"/>
+          <stop stop-color="#ffc91f"/><stop offset="1" stop-color="#F2B700"/>
         </radialGradient>
         <linearGradient id="metal">
-          <stop stop-color="#202b40"/><stop offset=".32" stop-color="#75849a"/><stop offset=".74" stop-color="#35455b"/><stop offset="1" stop-color="#1e283a"/>
+          <stop stop-color="#fff"/><stop offset="1" stop-color="#fff"/>
         </linearGradient>
         <linearGradient id="fadeTop" x2="0" y2="1">
           <stop stop-color="white" stop-opacity="0"/><stop offset=".04" stop-color="white"/>
@@ -204,7 +215,7 @@
         <mask id="portraitFade" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fadeTop)"/></mask>
         <radialGradient id="lens" cx=".45" cy=".44" r=".55">
           <stop offset=".58" stop-color="#fff" stop-opacity="0"/>
-          <stop offset=".88" stop-color="#232638" stop-opacity=".2"/>
+          <stop offset=".88" stop-color="#fff" stop-opacity=".12"/>
           <stop offset="1" stop-color="#fff" stop-opacity=".55"/>
         </radialGradient>
       </defs>
@@ -241,6 +252,7 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
+<script src="js/tracks.js"></script>
 <script src="js/main.js"></script>
 <script src="js/studio.js"></script>
 <script src="js/wake.js"></script>
