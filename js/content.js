@@ -3,16 +3,29 @@
    Save it, refresh the page, done. No build step.
 ------------------------------------------------------------------- */
 window.SITE = {
-  // 2027 speakers. While this is empty the page says "to be announced".
+  // 2027 speakers. While this is empty the row shows the light-bulb characters.
   // Example: { name: 'Full name', role: 'Founder, Company', photo: 'assets/speakers/file.jpg' }
   guests: [],
   // Set to false to hide the whole 2027 lineup section until names are final.
   showLineup: true,
 
-  // 2027 events, in the order they happen. They appear as stops on the timeline.
-  // While this is empty the page says "to be announced".
+  // 2027 events, in the order they happen. They appear as boxes on the timeline.
+  // While this is empty the timeline shows last year's competitions (below) instead.
   // Example: { day: 1, time: '10:00', name: 'Event name', about: 'One line about it.' }
   events: [],
+
+  // Real competitions from E-Summit ’26, from E-Cell's Unstop page.
+  lastYear: {
+    big: '’26', name: 'Nova Orbis', about: 'Last year’s summit, 6–8 March 2026',
+    events: [
+      { icon: 'mic',    kind: 'Pitching',    name: 'Pitch Storm',                     about: 'Teams pitched their startup ideas to investors and mentors.' },
+      { icon: 'door',   kind: 'Simulation',  name: 'Escape VC',                       about: 'Ten minutes to save a startup from losing control.' },
+      { icon: 'target', kind: 'Strategy',    name: 'Founders War Room',               about: 'Sit in the CEO, CTO, CFO and CMO seats and revive a failing company.' },
+      { icon: 'bubble', kind: 'AI case',     name: 'AI Bubble',                       about: 'A three-year plan for an AI company growing too fast.' },
+      { icon: 'chain',  kind: 'Operations',  name: 'Structural Resilience Challenge', about: 'Rebuild a consumer brand’s broken supply chain.' },
+      { icon: 'pen',    kind: 'Design',      name: 'Brand Forge',                     about: 'One problem statement, one complete brand identity.' }
+    ]
+  },
 
   event: {
     start: '2027-02-05T09:00:00+05:30',   // 5 Feb, 9 am. Change the time once the schedule is out.
@@ -58,9 +71,9 @@ window.SITE = {
     { name: 'iCreate',               what: 'Pitchers hackathon partner, 2022–23',         logo: 'assets/sponsors/icreate.png' },
     { name: 'SCIEnT, NIT Trichy',    what: 'Co-organised E-Summit, 2022–23',              logo: 'assets/sponsors/scient.png', tile: '#1a1a1a' },
     { name: 'RECAL',                 what: 'Co-organised E-Summit ’18',                   logo: 'assets/sponsors/recal.png' },
-    { name: 'Omidyar Network India', what: 'Pitchers hackathon partner, 2022–23',         logo: '' },
-    { name: 'Beej Network',          what: 'Startup fundraising workshop, 2022–23',       logo: '' },
-    { name: 'Netcon Technologies',   what: 'Case-study workshop, 2020',                   logo: '' },
+    { name: 'Omidyar Network India', what: 'Pitchers hackathon partner, 2022–23',         logo: 'assets/sponsors/omidyar.png' },
+    { name: 'Beej Network',          what: 'Startup fundraising workshop, 2022–23',       logo: 'assets/sponsors/beej.png' },
+    { name: 'Netcon Technologies',   what: 'Case-study workshop, 2020',                   logo: 'assets/sponsors/netcon.png' },
     { name: 'YBlockchain',           what: 'Blockchain and Web3 workshop, 2022–23',       logo: '' },
     { name: '10KSI',                 what: 'Pitchers hackathon partner, 2022–23',         logo: '' }
   ],
