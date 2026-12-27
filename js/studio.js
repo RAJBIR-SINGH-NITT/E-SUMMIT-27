@@ -25,6 +25,12 @@
     return el;
   };
   all('.sample').forEach(el => el.hidden = !SITE.preview);
+  const hasEvents = SITE.events.length > 0;
+  const hasGuests = SITE.guests.length > 0;
+  $('#posters').hidden = $('#schedule').hidden = $('#schedule-title').hidden = !hasEvents;
+  $('#guests').hidden = !hasGuests;
+  $('#events .announcement-status').hidden = hasEvents;
+  $('#lectures .announcement-status').hidden = hasGuests;
   SITE.guests.forEach(g => {
     const card = add($('#guests'), 'article');
     const frame = add(card, 'div');
