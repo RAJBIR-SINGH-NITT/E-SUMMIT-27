@@ -17,7 +17,7 @@
   const initials = n => n.split(' ').map(w => w[0]).join('');
   $('#stars').innerHTML = S.speakers.filter(p => p.featured).map((p,i) =>
     `<li><svg viewBox="92 14 190 282" ${p.photo ? `role="img" aria-label="${esc(p.name)}"` : 'aria-hidden="true"'}><path d="${sil}"/>${p.photo
-      ? `<g clip-path="url(#glass)"><image href="${esc(p.photo)}" x="96" y="20" width="182" height="218" preserveAspectRatio="xMidYMid slice" style="filter:grayscale(1) blur(12px)"/><image href="${esc(p.photo)}" x="96" y="${[55,48,54,60][i]??50}" width="182" height="188" preserveAspectRatio="xMidYMin slice" mask="url(#portraitFade)"/></g><path class="edge" d="${sil}"/>`
+      ? `<g clip-path="url(#glass)"><image href="${esc(p.photo)}" x="96" y="20" width="182" height="218" preserveAspectRatio="xMidYMin slice"/></g><path class="edge" d="${sil}"/>`
       : `<text x="187" y="156" text-anchor="middle">${esc(initials(p.name))}</text>`}<path d="${base}"/></svg><b>${esc(p.name)}</b><p>${say(p.role)}<small>E-Summit ${esc(p.year)}</small></p></li>`).join('');
 
   $('#people').innerHTML = S.speakers.filter(p => !p.featured).map(p =>
