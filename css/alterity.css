@@ -238,3 +238,39 @@ dialog { background: var(--ivory); }
   .stage { min-height: 620px; }
   .form-art { opacity: .75; }
 }
+
+/* Sponsor logos and details share the same scrolling rows. */
+#rings { gap: 14px; margin: var(--stack) 0 0; overflow: hidden; }
+#rings .ring {
+  display: block; height: auto; margin: 0; border-radius: 0;
+  background: transparent; overflow: hidden;
+}
+#rings .ring-track {
+  display: flex; width: max-content; gap: 14px;
+  padding: 0; color: var(--charcoal); font: inherit;
+}
+#rings .ring-track ul { display: flex; gap: 14px; }
+.sponsor-card { width: clamp(145px, 15vw, 215px); white-space: normal; }
+#rings .sponsor-card .tile {
+  display: grid; padding: 0; width: 100%;
+  aspect-ratio: 1.9; margin-bottom: 8px; border-radius: 4px;
+}
+.sponsor-card .tile img { object-fit: contain; }
+.sponsor-card b { display: block; font-size: 16px; line-height: 1.25; }
+.sponsor-card p { font-size: 13px; line-height: 1.35; margin-top: 3px; }
+.sponsor-card .tile span { font-size: clamp(15px, 1.7vw, 24px); }
+
+/* More breathing room for heavy display type throughout the page. */
+h1, h2, h3, .theme-name, summary, .stars b, #people b,
+.social b, .units b, .sponsor-card b, .btn {
+  letter-spacing: .015em;
+}
+.title { letter-spacing: .005em; }
+@media (max-width: 760px) {
+  .sponsor-card { width: 145px; }
+  #rings, #rings .ring-track, #rings .ring-track ul { gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #rings .ring { overflow-x: auto; }
+  #rings .ring-track ul[aria-hidden="true"] { display: none; }
+}

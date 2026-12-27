@@ -23,13 +23,11 @@
   $('#people').innerHTML = S.speakers.filter(p => !p.featured).map(p =>
     `<li><b>${esc(p.name)}</b><p>${say(p.role)}<small>E-Summit ${esc(p.year)}</small></p></li>`).join('');
 
-  $('#backers').innerHTML = S.sponsors.map(s =>
-    `<li><div class="tile${s.logo ? '' : ' plain'}"${s.tile ? ` style="background:${esc(s.tile)};border-color:${esc(s.tile)}"` : ''}>${s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.name)} logo" loading="lazy">` : `<span aria-hidden="true">${esc(s.name)}</span>`}</div><b>${esc(s.name)}</b><p>${say(s.what)}</p></li>`).join('');
-
   const third = Math.ceil(S.sponsors.length / 3);
   $('#rings').innerHTML = [0, 1, 2].map(i => {
-    const names = S.sponsors.slice(i * third, (i + 1) * third).map(s => `<span>${esc(s.name)}</span>`).join('');
-    return `<div class="ring"><div>${names.repeat(4)}</div></div>`;
+    const cards = S.sponsors.slice(i * third, (i + 1) * third).map(s =>
+      `<li class="sponsor-card"><div class="tile${s.logo ? '' : ' plain'}"${s.tile ? ` style="background:${esc(s.tile)};border-color:${esc(s.tile)}"` : ''}>${s.logo ? `<img src="${esc(s.logo)}" alt="" loading="lazy">` : `<span>${esc(s.name)}</span>`}</div><b>${esc(s.name)}</b><p>${say(s.what)}</p></li>`).join('');
+    return `<div class="ring"><div class="ring-track"><ul>${cards}</ul><ul aria-hidden="true">${cards}</ul><ul aria-hidden="true">${cards}</ul></div></div>`;
   }).join('');
 
   $('#strip').innerHTML = S.photos.map(p =>
@@ -215,7 +213,7 @@
   ScrollTrigger.addEventListener('refresh', plot);
 
   // Rings roll with the scroll, the middle one the other way
-  $$('.ring div').forEach((r, i) => gsap.fromTo(r, { xPercent: i % 2 ? -34 : -4 }, { xPercent: i % 2 ? -4 : -34, ease: 'none', scrollTrigger: { trigger: '#rings', start: 'top bottom', end: 'bottom top', scrub: .4 } }));
+  $$('.ring-track').forEach((r, i) => gsap.fromTo(r, { xPercent: i % 2 ? -33 : 0 }, { xPercent: i % 2 ? 0 : -33, ease: 'none', scrollTrigger: { trigger: '#rings', start: 'top bottom', end: 'bottom top', scrub: .4 } }));
 
   // The rocket flies into the bulb and it lights: the logo, complete
   gsap.timeline({ scrollTrigger: { trigger: '#bulb', start: 'top 85%', end: 'center 66%', scrub: .6 } })
