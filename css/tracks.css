@@ -87,22 +87,22 @@ main > section#events { background: var(--acid); }
 main > section#lectures { background: var(--charcoal); color: var(--ivory); }
 main > section#lectures h2 { color: var(--ivory); }
 .lineup .section-index { color: var(--acid); }
-.mystery { width: min(78vw, 56svh, 560px); }
-.mystery .face svg { display: block; width: 100%; height: 100%; }
-.mystery .face { background: var(--bg) !important; }
-.m0 { --bg: #d5fa51; --wear: #171914; --ink: #d5fa51; }
-.m1 { --bg: #efeee5; --wear: #596526; --ink: #efeee5; }
-.m2 { --bg: #596526; --wear: #d5fa51; --ink: #171914; }
-.m3 { --bg: #c7d39a; --wear: #171914; --ink: #c7d39a; }
-.m4 { --bg: #83904e; --wear: #efeee5; --ink: #171914; }
-.torso { fill: var(--wear); }
-.mystery text { font: 900 146px/1 var(--display); font-stretch: 100%; fill: var(--ink); }
-.bulb-glass { fill: #fff; stroke: #171914; stroke-width: 5; transition: fill .3s; }
-.bulb-neck { fill: #fff; stroke: #171914; stroke-width: 5; }
-.mystery.on .bulb-glass { fill: #F2B700; }
 .lineup .person p { color: #c9ccb9; }
-.follow { width: clamp(280px, 34vw, 560px); align-self: center; padding-left: 3vw; }
-.follow h3 { margin: 0 0 22px; font-size: clamp(30px, 3.6vw, 60px); line-height: 1.02; }
+.hall { flex: none; margin-left: calc(-1 * var(--pad)); }
+.hall-view { display: block; }
+.sideways .hall-view { position: absolute; left: calc(-1 * var(--pad));  top: 0; }
+.arcade .run-track { gap: 0; padding-right: 0; }
+.arcade .run-head, .arcade .run-view { position: relative; }
+.arcade .follow { width: clamp(300px, 46vw, 760px); align-self: center; padding-inline: 2vw var(--pad); color: var(--charcoal); }
+.follow h3 { margin: 0 0 26px; font-size: clamp(32px, 4.4vw, 76px); line-height: 1; color: inherit; }
+.arcade .follow .btn { background: var(--charcoal); color: var(--ivory); }
+html:not(.sideways) .arcade .follow { align-self: stretch; display: grid; align-content: center; justify-items: start; background: var(--acid); }
+@media (min-width: 761px) {
+  .sideways .arcade .run-pin { justify-content: center; }
+  .sideways .arcade .run-head { position: absolute; left: var(--pad); bottom: clamp(28px, 7svh, 80px); width: 37vw; display: block; }
+  .sideways .arcade h2 { font-size: clamp(52px, min(6.6vw, 13svh), 128px); line-height: .92; }
+  .sideways .arcade .run-note { margin-top: 22px; font-size: clamp(19px, 1.7vw, 28px); }
+}
 
 /* Speaker cards: everybody gets the same frame, and the whole picture shows */
 main > section#speakers { background: var(--ivory); color: var(--charcoal); }
@@ -141,7 +141,7 @@ main > section#speakers h2 { color: var(--charcoal); }
   .pin { margin: 24px 0; }
   .box { height: min(24svh, 210px); padding: 14px; }
   .box::after { height: 26px; }
-  .follow { width: 78vw; }
+  .arcade .follow { width: 88vw; padding-left: 0; }
 }
 /* Not pinned: rows sit at their own height and swipe */
 html:not(.sideways) .run-view { margin-top: 24px; padding-bottom: 14px; }

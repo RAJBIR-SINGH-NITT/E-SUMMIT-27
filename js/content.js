@@ -3,7 +3,7 @@
    Save it, refresh the page, done. No build step.
 ------------------------------------------------------------------- */
 window.SITE = {
-  // 2027 speakers. While this is empty the row shows the light-bulb characters.
+  // 2027 speakers. While this is empty the section shows the hall of pillars and faces (js/arcade.js).
   // Example: { name: 'Full name', role: 'Founder, Company', photo: 'assets/speakers/file.jpg' }
   guests: [],
   // Set to false to hide the whole 2027 lineup section until names are final.
@@ -74,8 +74,8 @@ window.SITE = {
     { name: 'Omidyar Network India', what: 'Pitchers hackathon partner, 2022–23',         logo: 'assets/sponsors/omidyar.png' },
     { name: 'Beej Network',          what: 'Startup fundraising workshop, 2022–23',       logo: 'assets/sponsors/beej.png' },
     { name: 'Netcon Technologies',   what: 'Case-study workshop, 2020',                   logo: 'assets/sponsors/netcon.png' },
-    { name: 'YBlockchain',           what: 'Blockchain and Web3 workshop, 2022–23',       logo: '' },
-    { name: '10KSI',                 what: 'Pitchers hackathon partner, 2022–23',         logo: '' }
+    { name: 'YBlockchain',           what: 'Blockchain and Web3 workshop, 2022–23',       logo: 'assets/sponsors/yblockchain.png', tile: '#000' },
+    { name: '10KSI',                 what: 'Pitchers hackathon partner, 2022–23',         logo: 'assets/sponsors/10ksi.png' }
   ],
 
   // Drop event photos into assets/photos and change src to the file name,

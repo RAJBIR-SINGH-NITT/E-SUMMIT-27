@@ -49,26 +49,20 @@
     : `<span aria-hidden="true">${esc(initials(p.name))}</span>`}</div><b>${esc(p.name)}</b><p>${esc(p.role)}</p>${p.year ? `<small>E-Summit ${esc(p.year)}</small>` : ''}</li>`;
   $('#past').innerHTML = S.speakers.map(card).join('');
 
-  /* ---------- 2027 lineup: people with a light bulb for a head, spelling the theme, until there are names ---------- */
-  const extras = [
-    '<g fill="none" stroke="#171914" stroke-width="9"><circle cx="166" cy="112" r="25"/><circle cx="234" cy="112" r="25"/><path d="M191 108q9-7 18 0"/></g>',
-    '<g fill="none" stroke="#171914" stroke-width="10" stroke-linecap="round"><path d="M110 112C108 22 292 22 290 112"/><path d="M290 126q-6 44-52 42" stroke-width="7"/></g><rect x="98" y="92" width="26" height="48" rx="12" fill="#171914"/><rect x="276" y="92" width="26" height="48" rx="12" fill="#171914"/><circle cx="234" cy="168" r="10" fill="#171914"/>',
-    '<path d="M116 82C124 34 160 14 200 14s76 20 84 68c-50-14-118-14-168 0Z" fill="#171914"/><path d="M268 70q56-2 74 24-34-8-78-8Z" fill="#171914"/>',
-    '<path d="M138 98h56v14c0 18-10 26-27 26s-29-8-29-26ZM206 98h56v14c0 18-12 26-29 26s-27-8-27-26Z" fill="#171914"/><path d="M116 98h168" stroke="#171914" stroke-width="10"/>',
-    '<path d="M200 6l112 40-112 40L88 46Z" fill="#171914"/><path d="M146 70v28c30 16 78 16 108 0V70l-54 19Z" fill="#171914"/><path d="M302 50v52" stroke="#171914" stroke-width="6"/><circle cx="302" cy="108" r="9" fill="#171914"/>',
-    '<path d="M112 96h176" stroke="#171914" stroke-width="14"/><rect x="134" y="80" width="132" height="58" rx="20" fill="#171914"/><path d="M152 98h40" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',
-    '<path d="M122 74a78 70 0 0 1 156 0Z" fill="#171914"/><path d="M100 82h200" stroke="#171914" stroke-width="16" stroke-linecap="round"/><path d="M186 8h28v52h-28Z" fill="#fff" stroke="#171914" stroke-width="5"/>',
-    '<path d="M120 72C122 20 158 16 200 16s78 4 80 56Z" fill="#171914"/><rect x="108" y="64" width="184" height="28" rx="12" fill="#fff" stroke="#171914" stroke-width="6"/><circle cx="200" cy="14" r="14" fill="#fff" stroke="#171914" stroke-width="6"/>'
-  ];
-  const guest = (extra, i) => `<li class="person mystery m${i % 5}"><div class="face"><svg viewBox="0 0 400 400" aria-hidden="true">
-    <path class="torso" d="M0 400C2 318 52 282 158 258h84c106 24 156 60 158 142Z"/><text x="200" y="390" text-anchor="middle">${'ALTERITY'[i]}</text>
-    <g class="head"><path class="bulb-glass" d="M166 208C166 184 112 166 112 110a88 88 0 0 1 176 0C288 166 234 184 234 208Z"/>${extra}<g class="bulb-neck"><rect x="158" y="206" width="84" height="16" rx="8"/><rect x="158" y="226" width="84" height="16" rx="8"/><rect x="158" y="246" width="84" height="16" rx="8"/></g></g></svg></div></li>`;
+  /* ---------- 2027 lineup: a hall of pillars that hides the speakers (js/arcade.js), until there are names ---------- */
   const lineup = $('#lectures');
+  let hall = null;
   if (S.showLineup === false) {                    // set in content.js
     lineup.remove();
     $$('a[href="#lectures"]').forEach(a => a.remove());
-  } else $('#lineup').innerHTML = S.guests.length ? S.guests.map(card).join('') : extras.map(guest).join('') +
-    `<li class="follow"><h3>Who’s behind the bulbs? Follow E-Cell to find out.</h3><a class="btn" href="${INSTAGRAM}" target="_blank" rel="noopener">@ecellnitt on Instagram</a></li>`;
+  } else if (S.guests.length) $('#lineup').innerHTML = S.guests.map(card).join('');
+  else {
+    lineup.classList.add('arcade');
+    $('#lineup').innerHTML = `<li class="hall" aria-hidden="true"></li><li class="follow"><h3>They’re already talking.<br>Names soon.</h3><a class="btn" href="${INSTAGRAM}" target="_blank" rel="noopener">Follow @ecellnitt</a></li>`;
+    const canvas = document.createElement('canvas');
+    canvas.className = 'hall-view'; canvas.setAttribute('aria-hidden', 'true');
+    hall = { ...Arcade.create(canvas), canvas, li: $('.hall', lineup), head: $('.run-head', lineup), pin: $('.run-pin', lineup) };
+  }
 
   /* ---------- The flight path that joins the stops ---------- */
   const road = $('#road'), pins = $$('.pin', road), stopEls = $$('.stop, .evt', road);
@@ -113,20 +107,37 @@
 
   /* ---------- Pinning ---------- */
   const runs = $$('.run').map(el => ({ el, view: $('.run-view', el), track: $('.run-track', el), travel: 0, x: 0 }));
-  const lamps = $$('.mystery'), heads = $$('.mystery .head');
-  let lampX = [];
+
+  // The hall fills the screen beside the heading, or below it on a phone
+  function placeHall(pin) {
+    const w = lineup.clientWidth, bar = parseFloat(getComputedStyle($('.run-pin')).getPropertyValue('--bar-height')) || 66;
+    if (!pin) {
+      const F = 210, wide = Math.round(Arcade.REACH * F * Arcade.PILLARS);
+      hall.li.append(hall.canvas); hall.li.style.width = wide + 'px';
+      hall.resize(wide, 420, { x0: Arcade.HALF * F, y0: 98, F });
+      return hall.still();
+    }
+    const phone = w < 761, top = phone ? hall.head.offsetTop + hall.head.offsetHeight + 18 : $('.bar')?.offsetHeight || bar;
+    const h = innerHeight, F = Math.min((h - top) / 2.02, w * .74), step = Arcade.REACH * F;
+    const x0 = phone ? w * .5 : w * .43 + Arcade.HALF * F;
+    hall.pin.prepend(hall.canvas); hall.canvas.style.top = (phone ? top : 0) + 'px';
+    hall.li.style.width = x0 + step * (Arcade.PILLARS - 1) + F * .72 + 'px';
+    hall.resize(w, phone ? h - top : h, { x0, y0: (phone ? 0 : top) + F * .47, F });
+    hall.phone = phone; hall.stop = x0 + step - w / 2;
+  }
 
   function measure() {
     const pin = !calm && innerHeight >= 520;
     document.documentElement.classList.toggle('sideways', pin);
+    if (hall) placeHall(pin);
     runs.forEach(r => {
+      r.hold = pin && hall && r.el === lineup ? innerHeight * 1.1 : 0;      // the row waits here while the colours swap
       r.travel = pin ? Math.max(0, r.track.offsetWidth - r.el.clientWidth) : 0;
-      r.el.style.height = pin ? `calc(100svh + ${r.travel}px)` : '';
+      r.el.style.height = pin ? `calc(100svh + ${r.travel + r.hold}px)` : '';
       if (pin) r.view.removeAttribute('tabindex'); else { r.view.tabIndex = 0; r.view.scrollLeft = 0; }
     });
-    lampX = lamps.map(l => l.offsetLeft + l.offsetWidth / 2);
     drawRoad();
-    if (!pin) { fly(road.offsetWidth); lamps.forEach(l => l.classList.add('on')); }
+    if (!pin) fly(road.offsetWidth);
   }
   measure();
   if (calm) {
@@ -137,28 +148,35 @@
 
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.addEventListener('refreshInit', measure);
-  gsap.set(heads, { svgOrigin: '200 250' });
-  const swing = heads.map(h => gsap.quickTo(h, 'rotation', { duration: 1, ease: 'elastic.out(1,.4)' }));
-
   runs.forEach(r => {
     const state = { p: 0 };
-    let last = 0;
     const move = () => {
-      r.x = r.travel * state.p;
+      const go = (r.travel + r.hold) * state.p, wait = r.hold ? gsap.utils.clamp(0, r.hold, go - hall.stop) : 0;
+      r.x = go - wait;
       gsap.set(r.track, { x: -r.x });
-      if (!r.travel) return;
-      if (r.track === road) fly(r.x + r.el.clientWidth * (.8 * state.p));
-      if (lamps.length && r.el.id === 'lectures') {
-        const w = r.el.clientWidth, push = gsap.utils.clamp(-12, 12, (r.x - last) * -.4);
-        lamps.forEach((l, i) => { l.classList.toggle('on', lampX[i] - r.x < w * (.5 + .45 * state.p)); swing[i](push * (1 - i % 2 * .25)); });
-        clearTimeout(r.rest); r.rest = setTimeout(() => swing.forEach(s => s(0)), 70);
+      if (r.hold) {
+        hall.state.x = r.x; hall.state.flip = wait / r.hold;
+        gsap.set(hall.head, { x: hall.phone ? 0 : -r.x });
       }
-      last = r.x;
+      if (r.travel && r.track === road) fly(r.x + r.el.clientWidth * (.8 * state.p));
     };
     gsap.to(state, { p: 1, ease: 'none', onUpdate: move,
       scrollTrigger: { trigger: r.el, start: 'top top', end: 'bottom bottom', scrub: .35, onRefresh: move } });
     // The row is already drifting in before the section locks, so there is no hard stop
-    gsap.fromTo(r.view, { x: () => document.documentElement.classList.contains('sideways') ? innerWidth * .22 : 0 }, { x: 0, ease: 'power1.out',
+    if (!(hall && r.el === lineup)) gsap.fromTo(r.view, { x: () => document.documentElement.classList.contains('sideways') ? innerWidth * .22 : 0 }, { x: 0, ease: 'power1.out',
       scrollTrigger: { trigger: r.el, start: 'top 85%', end: 'top top', scrub: .35, invalidateOnRefresh: true } });
   });
+
+  /* ---------- The hall only draws while it is on screen ---------- */
+  if (hall) {
+    let on = false, last = 0;
+    const tick = t => {
+      if (!on) return;
+      if (document.documentElement.classList.contains('sideways')) hall.step(t / 1000, Math.min(.05, (t - last) / 1000));
+      last = t; requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) { last = performance.now(); requestAnimationFrame(tick); } }, { rootMargin: '10%' }).observe(lineup);
+    lineup.addEventListener('pointermove', e => { const b = hall.canvas.getBoundingClientRect(); Object.assign(hall.mouse, { x: e.clientX - b.left, y: e.clientY - b.top, seen: e.pointerType === 'mouse' }); });
+    lineup.addEventListener('pointerleave', () => { hall.mouse.seen = false; });
+  }
 })();
