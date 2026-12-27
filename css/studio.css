@@ -33,8 +33,6 @@
 .slot{width:.82em}
 .orbit{mask-image:linear-gradient(transparent 2%,#000 15%)}
 .whiteout{background:var(--paper)}
-.units i{animation:flip .35s ease-out}
-@keyframes flip{from{transform:translateY(5px) rotateX(-60deg)}}
 .cols{grid-template-columns:4fr 6fr;gap:24px 6vw}
 .assembly{width:100%;height:390px;grid-area:2/1}
 .cols{position:relative}

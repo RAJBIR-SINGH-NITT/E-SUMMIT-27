@@ -61,7 +61,48 @@
 
   const pad = n => String(n).padStart(2, '0');
   const put = (el, txt) => { if (el.dataset.v !== txt) { el.dataset.v = txt; el.innerHTML = [...txt].map(c => `<i>${c}</i>`).join(''); } };
-  let shown = '';
+
+  /* Rolling digits. Each digit is a strip of numbers that the browser itself keeps moving
+     (Web Animations), so a busy page or fast scrolling can never delay or skip a second. */
+  const reels = [];
+  function reel(labels, each, loop) {
+    const runs = labels.map((c, k) => ({ c, k })).filter((r, i) => !i || r.c !== labels[i - 1]);
+    if (loop && runs.length > 1 && runs[0].c === runs[runs.length - 1].c) runs[0].still = true;
+    const cells = [labels[labels.length - 1], ...runs.map(r => r.c)], total = labels.length * each;
+    const el = document.createElement('i'), strip = document.createElement('em');
+    strip.innerHTML = cells.map(c => `<em>${c}</em>`).join('');
+    el.append(strip);
+    const y = n => `translateY(${-100 * n / cells.length}%)`, roll = Math.min(520, each * .52);
+    const frames = [];
+    runs.forEach((r, n) => {
+      const t = r.k * each;
+      frames.push({ offset: t / total, transform: y(r.still ? n + 1 : n), easing: 'cubic-bezier(.45,0,.15,1)' }, { offset: (t + roll) / total, transform: y(n + 1) });
+    });
+    frames.push({ offset: 1, transform: y(runs.length) });
+    const a = strip.animate(frames, { duration: total, iterations: loop ? Infinity : 1, fill: 'both' });
+    reels.push({ a, total, at: left => (total - left % total) % total });
+    return el;
+  }
+  function sync(left) {
+    reels.forEach(r => { const t = r.at(left), d = Math.abs((r.a.currentTime ?? 0) % r.total - t); if (Math.min(d, r.total - d) > 60) r.a.currentTime = t; });
+  }
+  const down = n => Array.from({ length: n }, (_, i) => n - 1 - i);
+  const rolling = start && start > Date.now() && !calm && !!Element.prototype.animate;
+  if (rolling) {
+    const days = Math.floor((start - Date.now()) / 864e5) + 1, wide = Math.max(2, String(days - 1).length);
+    const digit = (n, i, w = 2) => String(n).padStart(w, '0')[i];
+    const plan = {
+      d: Array.from({ length: wide }, (_, i) => reel(down(days).map(n => digit(n, i, wide)), 864e5, false)),
+      h: [0, 1].map(i => reel(down(24).map(n => digit(n, i)), 36e5, true)),
+      m: [reel(down(6), 6e5, true), reel(down(10), 6e4, true)],
+      s: [reel(down(6), 1e4, true), reel(down(10), 1e3, true)]
+    };
+    units.forEach(u => { u.replaceChildren(...plan[u.dataset.u]); u.classList.add('rolling'); u.setAttribute('aria-hidden', 'true'); });
+    sync(start - Date.now());
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(start - Date.now()); });
+  }
+
+  let shown = '', spoken = '';
   function tick() {
     if (!start) return;
     const now = Date.now(), left = start - now;
@@ -74,10 +115,12 @@
     }
     const s = Math.floor(left / 1000);
     const v = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
-    units.forEach(u => put(u, pad(v[u.dataset.u])));
+    if (rolling) sync(left); else units.forEach(u => put(u, pad(v[u.dataset.u])));
+    const say = `${v.d} days, ${v.h} hours and ${v.m} minutes to E-Summit ’27`;
+    if (say !== spoken) $('#clock').setAttribute('aria-label', spoken = say);
     const m = v.d ? `${v.d} ${v.d === 1 ? 'day' : 'days'}<i> to go</i>` : `${pad(v.h)}:${pad(v.m)}:${pad(v.s)}`;
     if (m !== shown) mini.innerHTML = shown = m;
-    setTimeout(tick, 1000 - (Date.now() % 1000));
+    setTimeout(tick, left % 1000 + 15);          // just after the next second begins
   }
   tick();
 
