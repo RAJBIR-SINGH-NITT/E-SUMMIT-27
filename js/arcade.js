@@ -117,10 +117,10 @@ window.Arcade = (() => {
       float ho = .047 * lk.x + .001, lid = ho * (1. - q.x * q.x / (a * a));
       float eye = (abs(q.y) - lid) / sqrt(1. + pow(2. * ho * q.x / (a * a), 2.));
       eye = max(eye, abs(q.x) - a);
-      head = mix(head, BLACK, fill(eye - .011));
+      head = mix(head, BLACK, fill(eye - .013 * sqrt(max(1. - q.x * q.x / (a * a), 0.))));
       vec3 ball = mix(vec3(1.), BLACK, fill(length(q - vec2(lk.y * (dx < 0. ? -1. : 1.) , lk.z)) - .037));
       ball = mix(ball, vec3(1.), fill(length(q - vec2(lk.y * (dx < 0. ? -1. : 1.), lk.z) + vec2(.012, .014)) - .0095));
-      head = mix(head, ball, fill(eye));
+      head = mix(head, ball, fill(eye) * step(.1, lk.x));
       float bx = clamp(g.x, -.1, .09), by = -.115 - .02 * lk.x + .9 * bx * bx + bx * .12;
       head = mix(head, BLACK, fill(length(g - vec2(bx, by)) - .0135));
       if ((ex & 1) != 0) {
@@ -169,21 +169,43 @@ window.Arcade = (() => {
       try { build(); } catch (e) { console.warn('Arcade:', e.message); draw = () => {}; }
       canvas.addEventListener('webglcontextlost', e => e.preventDefault());
       canvas.addEventListener('webglcontextrestored', () => { build(); render(); });
-    } else {                                       // no WebGL: the same pillars and faces as flat shapes
-      const c = canvas.getContext('2d');
+    } else {                                       // no WebGL: the same pillars and faces, drawn flat
+      const c = canvas.getContext('2d'), tones = [C.lime, C.ivory, C.gold, C.moss, C.sage];
+      const at = i => box.x0 + (i >> 1) * REACH * box.F - state.x, side = i => i % 2 ? 1 : -1;
+      const pillar = i => {                         // i: its left face
+        const edge = (n, j) => c.lineTo(at(i) + side(n) * table[n * ROWS + j] * box.F, box.y0 + (V0 + (V1 - V0) * j / (ROWS - 1)) * box.F);
+        c.beginPath();
+        c.lineTo(at(i) - .685 * box.F, 0);
+        for (let j = 0; j < ROWS; j++) edge(i, j);
+        c.lineTo(at(i), box.h + 9);
+        for (let j = ROWS - 1; j >= 0; j--) edge(i + 1, j);
+        c.lineTo(at(i) + .685 * box.F, 0); c.fill();
+      };
       draw = s => {
+        const F = box.F, line = box.y0 + (1.75 - 2.5 * s.flip) * F;
         c.setTransform(box.dpr, 0, 0, box.dpr, 0, 0);
+        c.fillStyle = C.black; c.fillRect(0, 0, box.w, box.h);
+        for (let i = 0; i < FACES.length; i += 2) {
+          const g = c.createLinearGradient(at(i) - .6 * F, 0, at(i) + .6 * F, 0);
+          g.addColorStop(0, C.black); g.addColorStop(.42, tones[i / 2]); g.addColorStop(.55, tones[i / 2]); g.addColorStop(1, C.black);
+          c.fillStyle = g; pillar(i);
+        }
+        if (!s.flip) return;
+        c.save(); c.beginPath(); c.rect(0, line, box.w, box.h * 3); c.clip();
         FACES.forEach((f, i) => {
-          const side = i % 2 ? 1 : -1, cx = box.x0 + (i >> 1) * REACH * box.F - s.x, far = i && i < FACES.length - 1 ? HALF : 40;
-          c.fillStyle = C[f.skin]; c.fillRect(Math.min(cx, cx + side * far * box.F), 0, far * box.F + 1, box.h);
+          const far = (i && i < FACES.length - 1 ? HALF : 40) * F, top = box.y0 + TOP * F;
+          c.fillStyle = C[f.skin]; c.fillRect(Math.min(at(i), at(i) + side(i) * far), top, far + 1, box.h);
         });
-        FACES.forEach((f, i) => {
-          const side = i % 2 ? 1 : -1, cx = box.x0 + (i >> 1) * REACH * box.F - s.x;
-          c.fillStyle = C.black; c.beginPath(); c.moveTo(cx - side, 0);
-          for (let j = 0; j < ROWS; j++) c.lineTo(cx + side * table[i * ROWS + j] * box.F, box.y0 + (V0 + (V1 - V0) * j / (ROWS - 1)) * box.F);
-          c.lineTo(cx - side, box.h); c.fill();
-          c.beginPath(); c.arc(cx + side * eyes[i].x * box.F, box.y0 + eyes[i].y * box.F, .04 * box.F, 0, 7); c.fill();
+        c.fillStyle = C.black;
+        for (let i = 0; i < FACES.length; i += 2) pillar(i);
+        eyes.forEach((e, i) => {
+          const x = at(i) + side(i) * e.x * F, y = box.y0 + e.y * F, a = .088 * F, h = .094 * F * e.open;
+          c.beginPath(); c.moveTo(x - a, y); c.quadraticCurveTo(x, y - h, x + a, y); c.quadraticCurveTo(x, y + h, x - a, y); c.closePath();
+          c.lineWidth = .022 * F; c.strokeStyle = C.black; c.stroke(); c.fillStyle = C.white; c.fill();
+          c.save(); c.clip(); c.fillStyle = C.black; c.beginPath(); c.arc(x + e.lookX * F, y + e.lookY * F, .037 * F, 0, 7); c.fill(); c.restore();
+          c.lineWidth = .027 * F; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - .09 * F, y - .125 * F); c.quadraticCurveTo(x, y - .15 * F, x + .09 * F, y - .125 * F); c.stroke();
         });
+        c.restore();
       };
     }
 
