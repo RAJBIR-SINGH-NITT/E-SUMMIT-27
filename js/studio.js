@@ -175,6 +175,19 @@
   addEventListener('resize',depth);
   depth();
   if (window.gsap && window.ScrollTrigger) {
+    // Match the sponsor rows with movement tied to the page scroll.
+    // Native horizontal browsing and the arrow buttons remain available.
+    strip.classList.add('scroll-linked');
+    const travel = { progress: 0 };
+    gsap.to(travel, {
+      progress: 1, ease: 'none',
+      onUpdate: () => {
+        strip.scrollLeft = travel.progress * Math.max(0, strip.scrollWidth - strip.clientWidth);
+      },
+      scrollTrigger: {
+        trigger: strip, start: 'top 85%', end: 'bottom 15%', scrub: .5
+      }
+    });
     gsap.from('.stars li svg',{y:45,opacity:0,stagger:.13,scrollTrigger:{trigger:'#stars',start:'top 88%'}});
     gsap.from('#strip li',{y:60,rotation:4,stagger:.1,scrollTrigger:{trigger:strip,start:'top 95%',end:'top 50%',scrub:true}});
     gsap.from('#bulb',{scale:1.18,scrollTrigger:{trigger:'#bulb',start:'top 90%',end:'center 55%',scrub:true}});
