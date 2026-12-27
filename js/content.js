@@ -75,8 +75,6 @@ window.SITE = {
   photosAreReal: false,
   photos: [
     { src: 'assets/photos/guest-lectures.png',     caption: 'Guest lectures' },
-    { src: 'assets/photos/pitch.svg',    caption: 'Breakthrough, the startup pitchfest' },
-    { src: 'assets/photos/hack.svg',     caption: 'Pitchers, the 36-hour hackathon' },
     { src: 'assets/photos/workshops.jpg', caption: 'Workshops' },
     { src: 'assets/photos/opening-day.jpg',    caption: 'Opening day' },
     { src: 'assets/photos/summit-audience.png', caption: 'E-Summit audience' },

@@ -32,7 +32,6 @@
 
   $('#strip').innerHTML = S.photos.map(p =>
     `<li><img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy" width="800" height="600"></li>`).join('');
-  $('#photonote').hidden = S.photosAreReal;
 
   $('#social').innerHTML = S.social.map(s =>
     `<li><a href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.count || 'Watch')}</b><strong>${s.count ? `${esc(s.unit)} on ` : 'us on '}${esc(s.name)}</strong><span>${esc(s.handle)}</span></a></li>`).join('');
