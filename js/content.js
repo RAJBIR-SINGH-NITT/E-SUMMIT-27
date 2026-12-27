@@ -79,6 +79,7 @@ window.SITE = {
     { src: 'assets/photos/hack.svg',     caption: 'Pitchers, the 36-hour hackathon' },
     { src: 'assets/photos/workshops.jpg', caption: 'Workshops' },
     { src: 'assets/photos/opening-day.jpg',    caption: 'Opening day' },
+    { src: 'assets/photos/summit-audience.png', caption: 'E-Summit audience' },
     { src: 'assets/photos/summit-group.png', caption: 'E-Summit group photograph' },
     { src: 'assets/photos/summit-panel.png', caption: 'E-Summit panel discussion' }
   ],
