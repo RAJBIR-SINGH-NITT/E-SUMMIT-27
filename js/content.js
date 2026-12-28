@@ -11,19 +11,20 @@ window.SITE = {
 
   // 2027 events, in the order they happen. They appear as boxes on the timeline.
   // While this is empty the timeline shows last year's competitions (below) instead.
-  // Example: { day: 1, time: '10:00', name: 'Event name', about: 'One line about it.' }
+  // Example: { day: 1, time: '10:00', name: 'Event name', about: 'One line about it.', pic: 'assets/events/file.jpg' }
+  // pic is a wide picture (2:1) with its subject on the right; leave it out for a plain card.
   events: [],
 
   // Real competitions from E-Summit ’26, from E-Cell's Unstop page.
   lastYear: {
     big: '’26', name: 'Nova Orbis', about: 'Last year’s summit, 6–8 March 2026',
     events: [
-      { icon: 'mic',    kind: 'Pitching',    name: 'Pitch Storm',                     about: 'Teams pitched their startup ideas to investors and mentors.' },
-      { icon: 'door',   kind: 'Simulation',  name: 'Escape VC',                       about: 'Ten minutes to save a startup from losing control.' },
-      { icon: 'target', kind: 'Strategy',    name: 'Founders War Room',               about: 'Sit in the CEO, CTO, CFO and CMO seats and revive a failing company.' },
-      { icon: 'bubble', kind: 'AI case',     name: 'AI Bubble',                       about: 'A three-year plan for an AI company growing too fast.' },
-      { icon: 'chain',  kind: 'Operations',  name: 'Structural Resilience Challenge', about: 'Rebuild a consumer brand’s broken supply chain.' },
-      { icon: 'pen',    kind: 'Design',      name: 'Brand Forge',                     about: 'One problem statement, one complete brand identity.' }
+      { pic: 'assets/events/pitch-storm.jpg', kind: 'Pitching',    name: 'Pitch Storm',                     about: 'Teams pitched their startup ideas to investors and mentors.' },
+      { pic: 'assets/events/escape-vc.jpg', kind: 'Simulation',  name: 'Escape VC',                       about: 'Ten minutes to save a startup from losing control.' },
+      { pic: 'assets/events/founders-war-room.jpg', kind: 'Strategy',    name: 'Founders War Room',               about: 'Sit in the CEO, CTO, CFO and CMO seats and revive a failing company.' },
+      { pic: 'assets/events/ai-bubble.jpg', kind: 'AI case',     name: 'AI Bubble',                       about: 'A three-year plan for an AI company growing too fast.' },
+      { pic: 'assets/events/structural-resilience.jpg', kind: 'Operations',  name: 'Structural Resilience Challenge', about: 'Rebuild a consumer brand’s broken supply chain.' },
+      { pic: 'assets/events/brand-forge.jpg', kind: 'Design',      name: 'Brand Forge',                     about: 'One problem statement, one complete brand identity.' }
     ]
   },
 
