@@ -15,30 +15,22 @@
   const at = n => new Date(+new Date(S.event.start) + n * 864e5);
   const ist = (d, o) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', ...o }).format(d);
   const url = /^https:\/\/(?:[a-z0-9-]+\.)?unstop\.com\//i.test(S.event.registerUrl) ? S.event.registerUrl : '';
-  const icons = {
-    mic: '<rect x="23" y="6" width="18" height="32" rx="9"/><path d="M13 28c0 26 38 26 38 0M32 47v11M20 58h24"/>',
-    door: '<path d="M12 58V8h28v50M4 58h56M33 32v4M40 20h8v-8l14 16-14 16v-8h-8"/>',
-    target: '<circle cx="30" cy="34" r="24"/><circle cx="30" cy="34" r="12"/><path d="M30 34L56 8M46 8h10v10"/>',
-    bubble: '<circle cx="26" cy="38" r="20"/><circle cx="51" cy="15" r="9"/><circle cx="56" cy="44" r="4"/><path d="M15 34q3-8 10-9"/>',
-    chain: '<path d="M27 37a12 12 0 0 1 0-17l8-8a12 12 0 0 1 17 17l-5 5M37 27a12 12 0 0 1 0 17l-8 8a12 12 0 0 1-17-17l5-5"/>',
-    pen: '<path d="M32 4l16 30-10 14H26L16 34ZM32 4v26M26 48v10h12V48"/><circle cx="32" cy="34" r="4"/>'
-  };
   // The road to 2027. Until this year's events are confirmed it starts from last year's real ones.
   const stops = [], planned = S.events.length > 0, old = S.lastYear;
   if (!planned && old) {
     stops.push({ big: old.big, name: old.name, about: old.about });
-    old.events.forEach(e => stops.push({ box: true, icon: e.icon, top: e.kind, tag: old.big, name: e.name, about: e.about }));
+    old.events.forEach(e => stops.push({ box: true, pic: e.pic, top: e.kind, tag: old.big, name: e.name, about: e.about }));
   }
   [1, 2].forEach(day => {
     const d = at(day - 1);
     stops.push({ big: ist(d, { day: 'numeric' }) + ' ' + ist(d, { month: 'short' }), name: 'Day ' + (day === 1 ? 'one' : 'two'), about: ist(d, { weekday: 'long' }) });
-    S.events.filter(e => e.day === day).forEach(e => stops.push({ box: true, top: e.time, name: e.name, about: e.about }));
+    S.events.filter(e => e.day === day).forEach(e => stops.push({ box: true, pic: e.pic, top: e.time, name: e.name, about: e.about }));
   });
   stops.push({ big: 'Join', name: 'Registration', about: url ? 'Open now on Unstop.' : 'Opening soon on Unstop.' });
   let side = 0;
   $('#road').innerHTML = stops.map(s => {
     if (!s.box) { side = 0; return `<li class="stop"><b class="big">${esc(s.big)}</b><i class="pin"></i><div class="under"><h3>${esc(s.name)}</h3><p>${esc(s.about)}</p></div></li>`; }
-    return `<li class="evt ${side++ % 2 ? 'low' : 'high'}"><i class="pin"></i><div class="box"><small>${esc(s.top)}${s.tag ? `<span>${esc(s.tag)}</span>` : ''}</small>${s.icon ? `<svg viewBox="0 0 66 66" aria-hidden="true">${icons[s.icon]}</svg>` : ''}<h3>${esc(s.name)}</h3><p>${esc(s.about)}</p></div></li>`;
+    return `<li class="evt ${side++ % 2 ? 'low' : 'high'}"><i class="pin"></i><div class="box${s.pic ? ' has-pic' : ''}">${s.pic ? `<div class="shot"><img src="${esc(s.pic)}" alt="" width="1320" height="660" decoding="async"></div>` : ''}<small>${esc(s.top)}${s.tag ? `<span>${esc(s.tag)}</span>` : ''}</small><h3>${esc(s.name)}</h3><p>${esc(s.about)}</p></div></li>`;
   }).join('');
 
   /* ---------- Speaker cards, one design for everybody ---------- */
@@ -154,9 +146,10 @@
     document.documentElement.classList.toggle('sideways', pin);
     if (hall) placeHall(pin);
     runs.forEach(r => {
-      r.hold = pin && hall && r.el === lineup ? innerHeight * 1.1 : 0;      // the row waits here while the colours swap
+      r.hold = pin && hall && r.el === lineup ? innerHeight * .7 : 0;      // the row waits here while the colours swap
       r.travel = pin ? Math.max(0, r.track.offsetWidth - r.el.clientWidth) : 0;
-      r.el.style.height = pin ? `calc(100svh + ${r.travel + r.hold}px)` : '';
+      r.pace = r.hold ? .62 : 1;                                         // scroll needed for each pixel of movement
+      r.el.style.height = pin ? `calc(100svh + ${r.travel * r.pace + r.hold}px)` : '';
       if (pin) r.view.removeAttribute('tabindex'); else { r.view.tabIndex = 0; r.view.scrollLeft = 0; }
     });
     drawRoad();
@@ -174,8 +167,8 @@
   runs.forEach(r => {
     const state = { p: 0 };
     const move = () => {
-      const go = (r.travel + r.hold) * state.p, wait = r.hold ? gsap.utils.clamp(0, r.hold, go - hall.stop) : 0;
-      r.x = go - wait;
+      const go = (r.travel * r.pace + r.hold) * state.p, wait = r.hold ? gsap.utils.clamp(0, r.hold, go - hall.stop * r.pace) : 0;
+      r.x = (go - wait) / r.pace;
       gsap.set(r.track, { x: -r.x });
       if (r.hold) {
         hall.state.x = r.x; hall.state.flip = wait / r.hold;

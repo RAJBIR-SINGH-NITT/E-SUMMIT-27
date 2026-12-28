@@ -12,11 +12,7 @@ window.Arcade = (() => {
     { skin: 'ivory', ink: 'olive', n: [.265, .57], b: .06, l: [.185, .17], c: [.125, .94], f: .075, hair: [3.4, 9], extra: 0 },
     { skin: 'lime',  ink: 'moss',  n: [.31, .63], b: .115, l: [.165, .15], c: [.15, 1], f: .05, hair: [.85, 7], extra: 2 },
     { skin: 'sage',  ink: 'olive', n: [.27, .58], b: .065, l: [.19, .175], c: [.13, .93], f: .08, hair: [1.15, 6], extra: 1 },
-    { skin: 'ivory', ink: 'gold',  n: [.325, .6], b: .12, l: [.16, .15], c: [.17, .97], f: .045, hair: [.6, 5], extra: 0 },
     { skin: 'gold',  ink: 'olive', n: [.255, .56], b: .06, l: [.19, .18], c: [.12, .92], f: .08, hair: [4, 8], extra: 1 },
-    { skin: 'sage',  ink: 'ivory', n: [.30, .62], b: .10, l: [.18, .165], c: [.145, .98], f: .06, hair: [.8, 7], extra: 3 },
-    { skin: 'ivory', ink: 'moss',  n: [.275, .59], b: .07, l: [.195, .18], c: [.135, .94], f: .07, hair: [1.4, 6], extra: 0 },
-    { skin: 'gold',  ink: 'olive', n: [.29, .57], b: .085, l: [.175, .165], c: [.14, .95], f: .07, hair: [3.6, 9], extra: 0 },
     { skin: 'lime',  ink: 'olive', n: [.315, .62], b: .11, l: [.17, .155], c: [.155, .97], f: .05, hair: [0, 1], extra: 0 }
   ];
   const PILLARS = FACES.length / 2;
