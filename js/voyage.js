@@ -194,7 +194,7 @@
     tall = W / H < .9; cam.aspect = W / H; cam.fov = tall ? 80 : 58; cam.updateProjectionMatrix();
     main?.dispose(); mips.forEach(m => m.dispose());
     const w = canvas.width, h = canvas.height;
-    main = new T.WebGLRenderTarget(w, h, { ...half, depthBuffer: true, samples: small ? 2 : 4 });
+    main = new T.WebGLRenderTarget(w, h, { ...half, depthBuffer: true, samples: small || quality < 1 ? 2 : 4 });
     mips = [2, 4, 8, 16, 32, 64].map(k => new T.WebGLRenderTarget(Math.max(1, w / k | 0), Math.max(1, h / k | 0), half));
     last.uniforms.ar.value = W / H;
   }

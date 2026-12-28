@@ -48,7 +48,7 @@
   function draw(t = 0) {
     frame = 0;
     globe.rotation.set(.22, reduced.matches ? .4 : .4 + t*.00013 + scrollY*.004, -.15);
-    renderer.render(scene, camera);
+    if (!window.TRIP?.live) renderer.render(scene, camera);
     if (visible && !reduced.matches) frame = requestAnimationFrame(draw);
   }
   function resize() {

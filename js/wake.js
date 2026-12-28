@@ -33,7 +33,7 @@
     cursor.y+=(cursor.ty-cursor.y)*.22;
     while(waves.length && now-waves[0].time>1250) waves.shift();
     ctx.clearRect(0,0,w,h);
-    if(scrollY<innerHeight*.9) return;
+    if(scrollY<innerHeight*.9 || window.TRIP?.live) return;
     const radius=Math.min(250,w*.35);
     const lines=10;
     for(let side=0;side<2;side++){

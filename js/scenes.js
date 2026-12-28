@@ -171,6 +171,7 @@
     pointer.lerp(aim,.12);
     for(const item of active){
       const {canvas,ctx,cam,scene,animate}=item;
+      if(window.TRIP?.live && canvas.dataset.scene==='orbit') continue;
       const rect=canvas.getBoundingClientRect();
       if(!rect.width || !rect.height) continue;
       const w=10*rect.width/rect.height;
