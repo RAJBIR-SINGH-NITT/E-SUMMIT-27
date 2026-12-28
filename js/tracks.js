@@ -1,5 +1,4 @@
-/* The three sideways sections: the event timeline, the 2027 lineup and past speakers.
-   Each one sticks to the screen while the page scroll moves its row sideways.
+/* The event timeline, the 2027 lineup and past speakers. The first two are sideways sections: each sticks to the screen while the page scroll moves its row sideways.
    With reduced motion, or on a very short screen, the row is a normal swipeable list. */
 (() => {
   const S = window.SITE;
@@ -48,28 +47,30 @@
     ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" width="620" height="620">`
     : `<span aria-hidden="true">${esc(initials(p.name))}</span>`}</div><b>${esc(p.name)}</b><p>${esc(p.role)}</p>${p.year ? `<small>E-Summit ${esc(p.year)}</small>` : ''}</li>`;
   $('#past').innerHTML = S.speakers.map(card).join('');
-  const pastView = $('#past').closest('.run-view');
-  const pastFaces = $$('#past .person');
-  let pastFrame = 0;
-  function lightPastSpeakers() {
-    pastFrame = 0;
-    const view = pastView.getBoundingClientRect();
-    const nav = $('#nav').getBoundingClientRect().bottom;
-    pastFaces.forEach(person => {
-      const face = $('.face', person).getBoundingClientRect();
-      // Reveal only when the entire portrait fits inside the visible frame.
-      const visible = face.left >= Math.max(0, view.left) && face.right <= Math.min(innerWidth, view.right)
-        && face.top >= Math.max(nav, view.top) && face.bottom <= Math.min(innerHeight, view.bottom);
-      person.classList.toggle('is-offscreen', !visible);
+
+  /* ---------- Past speakers: the row stays put, arrows or a swipe turn it ---------- */
+  const past = $('#past'), people = $$('.person', past), prev = $('#past-prev'), next = $('#past-next');
+  const pitch = () => people[1].offsetLeft - people[0].offsetLeft;
+  const shown = () => Math.max(1, Math.round((past.clientWidth - parseFloat(getComputedStyle(past).paddingLeft)) / pitch() - .3));
+  const first = () => Math.min(people.length - 1, Math.round(past.scrollLeft / pitch()));
+  function turn() {
+    const most = past.scrollWidth - past.clientWidth, x = past.scrollLeft, w = pitch(), n = shown(), end = x > most - 4;
+    const from = end && n > 1 ? people.length - n : first(), to = Math.min(people.length, from + n);
+    prev.disabled = x < 4; next.disabled = end;
+    $('#past-at').textContent = (n > 1 ? `${from + 1}–${to}` : from + 1) + ` of ${people.length}`;
+    if (calm) return;
+    const xe = x + Math.max(0, (x - most + w) / w) * ((people.length - n) * w - most);      // so the last page also ends flat
+    people.forEach((p, i) => {                     // cards swing in like doors as they reach the edge
+      const at = (people[i].offsetLeft - people[0].offsetLeft - xe) / w, over = at < 0 ? at : Math.max(0, at - (n - 1)), d = Math.max(-1.4, Math.min(1.4, over));
+      p.style.transformOrigin = d < 0 ? '100% 50%' : '0 50%';
+      p.style.transform = d ? `perspective(1100px) rotateY(${-d * 52}deg) scale(${1 - Math.abs(d) * .06})` : '';
     });
   }
-  function schedulePastLights() {
-    if (!pastFrame) pastFrame = requestAnimationFrame(lightPastSpeakers);
-  }
-  addEventListener('scroll', schedulePastLights, { passive: true });
-  addEventListener('resize', schedulePastLights);
-  pastView.addEventListener('scroll', schedulePastLights, { passive: true });
-  schedulePastLights();
+  const go = dir => past.scrollTo({ left: (first() + dir * shown()) * pitch(), behavior: calm ? 'auto' : 'smooth' });
+  prev.onclick = () => go(-1); next.onclick = () => go(1);
+  past.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); } });
+  past.addEventListener('scroll', turn, { passive: true });
+  new ResizeObserver(turn).observe(past);
 
   /* ---------- 2027 lineup: a hall of pillars that hides the speakers (js/arcade.js), until there are names ---------- */
   const lineup = $('#lectures');
@@ -176,7 +177,6 @@
       const go = (r.travel + r.hold) * state.p, wait = r.hold ? gsap.utils.clamp(0, r.hold, go - hall.stop) : 0;
       r.x = go - wait;
       gsap.set(r.track, { x: -r.x });
-      if (r.track.id === 'past') schedulePastLights();
       if (r.hold) {
         hall.state.x = r.x; hall.state.flip = wait / r.hold;
         gsap.set(hall.head, { x: hall.phone ? 0 : -r.x });

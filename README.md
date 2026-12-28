@@ -10,7 +10,7 @@ Double-click `index.html`. Or, for a local server: `python -m http.server 8000`,
 ## Edit the content
 Almost everything is in **`js/content.js`**: dates, registration link, numbers, speakers, sponsors, photos and social counts. Change it, save, refresh. The E-Cell introduction is in `index.html`.
 
-When you change a file in `js/` or `css/`, also change every `?v=27dec11` in `index.html` to a new value (for example `?v=28dec`). Otherwise people who visited recently can get old and new files mixed for about 10 minutes.
+When you change a file in `js/` or `css/`, also change every `?v=28dec2` in `index.html` to a new value (for example `?v=28dec`). Otherwise people who visited recently can get old and new files mixed for about 10 minutes.
 
 ## ALTERITY theme
 
@@ -40,8 +40,10 @@ GitHub Pages is configured under Settings → Pages → Deploy from a branch →
 | `js/main.js` | Countdown, scroll motion, menu |
 | `js/launch.js` | The 3D rocket and smoke |
 | `js/scenes.js` | Orbits, exploded model, and globe |
+| `js/voyage.js`, `css/voyage.css` | The 3D flight after the launch: ALTERITY letters, the field of bulbs and ’27 |
+| `js/craft.js` | The 3D rocket, flame and studio lights used by the hero and the flight |
 | `js/arcade.js` | The 2027 lineup until there are names: pillars whose gaps turn into talking faces |
-| `js/tracks.js` | Event timeline, 2027 lineup and past speakers: the three pinned sections that move sideways |
+| `js/tracks.js` | Event timeline, 2027 lineup (pinned, move sideways) and the past speakers row with arrows |
 | `js/studio.js` | Navigation, progress bar and gallery |
 | `css/studio.css` | Matte palette, responsive layout and motion styles |
 | `css/style.css` | Base styling |

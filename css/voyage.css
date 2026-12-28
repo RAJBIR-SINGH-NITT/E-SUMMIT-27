@@ -1,0 +1,34 @@
+/* The 3D flight between the launch and About (js/voyage.js). Only with class "trip" on <html>. */
+.trip-stage { display: none; }
+.trip .hero { height: 890svh; }                   /* 100 screen + 120 launch + 640 flight + 30 while About arrives */
+.trip main > section#about { margin-top: -30svh; padding-top: var(--section-space); background: var(--ivory); position: relative; z-index: 2; }
+.trip .trip-stage { display: block; visibility: hidden; position: absolute; inset: 0; z-index: 6; pointer-events: none; background: #0b0d08; }
+#voyage { width: 100%; height: 100%; display: block; }
+.trip .trip-stage.live { visibility: visible; }
+.trip-line, .trip-word {
+  position: absolute; left: 0; right: 0; text-align: center; margin: 0; color: var(--ivory);
+  opacity: 0; transition: opacity .5s;
+}
+.trip-line { bottom: 9svh; padding-inline: var(--pad); font: 880 clamp(30px, 4.6vw, 78px)/1 var(--display); font-stretch: 86%; transform: translateY(18px); transition: opacity .5s, transform .7s cubic-bezier(.2, .9, .25, 1); }
+.trip-line.on { opacity: 1; transform: none; }
+.trip-line.trip-top { bottom: auto; top: calc(var(--bar-height) + 4svh); font-size: clamp(44px, 7vw, 120px); font-stretch: 100%; }
+.trip-word { bottom: 5svh; font: 900 clamp(17px, 1.6vw, 26px)/1 var(--display); display: flex; justify-content: center; gap: .5em; }
+.trip-stage.word .trip-word { opacity: 1; }
+.trip-word i { font-style: normal; opacity: .22; transition: opacity .3s, color .3s, transform .4s; }
+.trip-word i.on { opacity: 1; color: var(--acid); transform: translateY(-4px); }
+#skip {
+  position: absolute; right: var(--pad); bottom: 4svh; padding: 12px 18px; min-height: 44px; border: 1.5px solid #efeee566; border-radius: 4px;
+  background: #171914aa; color: var(--ivory); font: 700 16px/1 var(--text); cursor: pointer;
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s, visibility .4s;
+}
+.trip-stage.word #skip { opacity: 1; visibility: visible; pointer-events: auto; }
+#skip:hover { background: var(--acid); color: var(--charcoal); border-color: var(--acid); }
+@media (max-width: 760px) {
+  .trip-word { bottom: 92px; }
+  .trip-line { bottom: 14svh; font-size: clamp(30px, 8.6vw, 60px); }
+  .trip-line.trip-top { font-size: clamp(48px, 15vw, 100px); }
+  #skip { left: 50%; right: auto; transform: translateX(-50%); bottom: 26px; }
+}
+.trip-line.trip-dark { color: var(--charcoal); }
+@media (min-width: 761px) { .trip-word { left: var(--pad); right: auto; font-size: clamp(20px, 2vw, 34px); bottom: 5.4svh; } }
+.hero { mask-image: none !important; }

@@ -48,15 +48,16 @@ window.SITE = {
   // Every speaker gets the same card. photo: put the picture in assets/speakers
   // and write its path, e.g. photo: 'assets/speakers/yashish-dahiya.jpg'.
   // Square pictures fit best. Without a photo the card shows their initials.
+  // The first four show straight away on a laptop, the first one on a phone; arrows bring the rest.
   speakers: [
     { name: 'Yashish Dahiya',         role: 'Co-founder, Policybazaar',                  year: '2024', photo: 'assets/speakers/yashish-dahiya.jpg' },
-    { name: 'Apoorv Bajaj',           role: 'Executive President, Bajaj Corporation',    year: '2020', photo: 'assets/speakers/apoorv-bajaj.jpg' },
     { name: 'Satya Chakravarthy',     role: 'Co-founder, Agnikul Cosmos',                year: '2022–23', photo: 'assets/speakers/satya-chakravarthy.jpg' },
-    { name: 'Sandeep Das',            role: 'Consultant and bestselling business author', year: '2022–23', photo: 'assets/speakers/sandeep-das.jpg' },
-    { name: 'Pratik Shah',            role: 'CEO, Specsmakers',                          year: '2022–23', photo: 'assets/speakers/pratik-shah.jpg' },
     { name: 'Ravi Garikipati',        role: 'Former CTO, Flipkart',                      year: '2020', photo: 'assets/speakers/ravi-garikipati.jpg' },
-    { name: 'Vivek Atray',            role: 'Ex-IAS officer, author and TEDx speaker',   year: '2020', photo: 'assets/speakers/vivek-atray.jpg' },
     { name: 'Shikhar Goel',           role: 'CTO, GeeksforGeeks',                        year: '2022–23', photo: 'assets/speakers/shikhar-goel.jpg' },
+    { name: 'Sandeep Das',            role: 'Consultant and bestselling business author', year: '2022–23', photo: 'assets/speakers/sandeep-das.jpg' },
+    { name: 'Vivek Atray',            role: 'Ex-IAS officer, author and TEDx speaker',   year: '2020', photo: 'assets/speakers/vivek-atray.jpg' },
+    { name: 'Pratik Shah',            role: 'CEO, Specsmakers',                          year: '2022–23', photo: 'assets/speakers/pratik-shah.jpg' },
+    { name: 'Apoorv Bajaj',           role: 'Executive President, Bajaj Corporation',    year: '2020', photo: 'assets/speakers/apoorv-bajaj.jpg' },
     { name: 'Navneet Misra',          role: 'Serial entrepreneur, NIT Trichy class of 2007', year: '2024', photo: 'assets/speakers/navneet-misra.jpg' },
     { name: 'Srinivasan Sundarrajan', role: 'Former Director, NIT Trichy',               year: '2020, 2024', photo: 'assets/speakers/srinivasan-sundarrajan.jpg' }
   ],

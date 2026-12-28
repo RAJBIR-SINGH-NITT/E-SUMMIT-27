@@ -193,13 +193,20 @@
   /* ---------- Scroll motion ---------- */
   let lenis = null;
   window.LAUNCH = { p: 0 };                      // read by launch.js
+  window.TRIP = { p: 0, live: false };           // read by voyage.js
+  // The 3D flight needs motion, WebGL 2 and room for it; without them the launch goes straight to About
+  const trip = !calm && !!window.gsap && innerHeight >= 480 && (() => { try { const c = document.createElement('canvas').getContext('webgl2'); c?.getExtension('WEBGL_lose_context')?.loseContext(); return !!c; } catch (e) { return false; } })();
+  document.documentElement.classList.toggle('trip', trip);
   document.fonts.ready.then(() => { plot(); fly(calm ? 1 : 0); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
   tone();
 
 
   // About starts lower and rises during the launch, so aim for where it will end up
   const lifted = el => el.id === 'about' && window.gsap ? -gsap.getProperty(el, 'y') : 0;
-  $('#launch').onclick = () => lenis
+  // With the flight, the Launch button plays the whole film; any scroll or touch takes over
+  $('#launch').onclick = () => lenis && document.documentElement.classList.contains('trip')
+    ? lenis.scrollTo(TRIP.end(), { duration: 24, easing: t => t })
+    : lenis
     ? lenis.scrollTo('#about', { duration: 2.8, offset: lifted($('#about')), easing: t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2 })
     : $('#about').scrollIntoView();
 
@@ -228,14 +235,39 @@
   const word = $('.word');
   gsap.from(word, { fontStretch: '50%', letterSpacing: '-.05em', duration: 1.1, ease: 'expo.out' });
 
+  // The rocket touches down (launch.js) and the letters feel it
+  addEventListener('landed', () => {
+    gsap.fromTo('.word .l', { x: -innerWidth * .012 }, { x: 0, duration: 1.1, ease: 'elastic.out(1,.35)' });
+    gsap.fromTo('.word .r, .word .yr', { x: innerWidth * .012 }, { x: 0, duration: 1.1, ease: 'elastic.out(1,.35)', overwrite: false });
+  }, { once: true });
+
   // Launch
-  gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: .5, onUpdate: s => { LAUNCH.p = s.progress; } } })
-    .to('.word .l', { xPercent: -5, duration: .5, ease: 'power2.in' }, .12)
-    .to('.word .r,.word .yr', { x: () => innerWidth * .05, duration: .5, ease: 'power2.in' }, .12)
-    .to('.slot svg', { y: () => -innerHeight * 1.3, duration: .5, ease: 'power2.in' }, .1)
-    .to('.deck,.edition,.theme-lockup,.form-art', { autoAlpha: 0, y: -30, duration: .16 }, .2)
-    .fromTo('#about', { y: () => innerHeight * .32 }, { y: 0, duration: .62, ease: 'power1.inOut' }, .3)
-    .to('.whiteout', { opacity: .55, duration: .3 }, .7);   // the About section slides up over the smoke
+  const isTrip = () => document.documentElement.classList.contains('trip');
+  const boost = () => innerHeight * 1.2, flight3d = () => innerHeight * 6.4;       // scroll distances; css/voyage.css matches
+  let story;
+  function direct() {
+    story?.scrollTrigger.kill(); story?.kill(); gsap.set('#about', { clearProps: 'transform' });
+    const t = isTrip();
+    story = gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: () => t ? '+=' + boost() : 'bottom bottom', scrub: .5, invalidateOnRefresh: true, onUpdate: s => { LAUNCH.p = s.progress; } } })
+      .to('.word .l', { xPercent: -5, duration: .5, ease: 'power2.in' }, .12)
+      .to('.word .r,.word .yr', { x: () => innerWidth * .05, duration: .5, ease: 'power2.in' }, .12)
+      .to('.slot svg', { y: () => -innerHeight * 1.3, duration: .5, ease: 'power2.in' }, .1)
+      .to('.deck,.edition,.theme-lockup,.form-art', { autoAlpha: 0, y: -30, duration: .16 }, .2)
+      .to('.whiteout', { opacity: t ? 1 : .55, duration: t ? .16 : .3 }, t ? .78 : .7);
+    if (t) story.to({}, { duration: .1 }, .9);
+    else story.fromTo('#about', { y: () => innerHeight * .32 }, { y: 0, duration: .62, ease: 'power1.inOut' }, .3);   // the About section slides up over the smoke
+  }
+  direct();
+  if (trip) {
+    const st = ScrollTrigger.create({ trigger: '.hero', start: () => 'top+=' + boost() * .97 + ' top', end: () => '+=' + flight3d(), invalidateOnRefresh: true,
+      onUpdate: s => { TRIP.p = s.progress; },
+      onToggle: s => { TRIP.p = s.progress; } });
+    // It stays drawn a little past its end, while About slides over it
+    const view = ScrollTrigger.create({ trigger: '.hero', start: () => 'top+=' + boost() * .97 + ' top', end: 'bottom top', invalidateOnRefresh: true, onToggle: s => { TRIP.live = s.isActive; nav.classList.toggle('flying', s.isActive); TRIP.wake?.(); } });
+    TRIP.end = () => st.end + 2;
+    TRIP.off = () => { st.kill(); view.kill(); TRIP.live = false; nav.classList.remove('flying'); direct(); ScrollTrigger.refresh(); };
+    $('#skip').onclick = () => lenis.scrollTo('#about', { duration: 1.2 });
+  }
 
   // Reach
   ScrollTrigger.create({ trigger: '#reach', start: 'top 75%', end: 'bottom 32%', scrub: .45, animation: gsap.to({ k: 0 }, { k: 1, ease: 'sine.inOut', onUpdate() { fly(this.targets()[0].k); } }) });

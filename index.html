@@ -14,10 +14,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=27dec11">
-<link rel="stylesheet" href="css/studio.css?v=27dec11">
-<link rel="stylesheet" href="css/alterity.css?v=27dec11">
-<link rel="stylesheet" href="css/tracks.css?v=27dec27">
+<link rel="stylesheet" href="css/style.css?v=28dec2">
+<link rel="stylesheet" href="css/studio.css?v=28dec2">
+<link rel="stylesheet" href="css/alterity.css?v=28dec2">
+<link rel="stylesheet" href="css/voyage.css?v=28dec2">
+<link rel="stylesheet" href="css/tracks.css?v=28dec2">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -57,6 +58,15 @@
     </h1>
     <canvas id="sky" aria-hidden="true"></canvas>
     <div class="whiteout" aria-hidden="true"></div>
+    <div class="trip-stage">
+      <canvas id="voyage" aria-hidden="true"></canvas>
+      <p class="trip-word" aria-hidden="true"><i>A</i><i>L</i><i>T</i><i>E</i><i>R</i><i>I</i><i>T</i><i>Y</i></p>
+      <p class="trip-line" data-from=".69" data-to=".835">Most ideas play it safe.</p>
+      <p class="trip-line trip-dark" data-from=".872" data-to=".935">It only takes one.</p>
+      <p class="trip-line trip-top" data-from=".968" data-to="2">E-Summit</p>
+      <p class="trip-line" data-from=".975" data-to="2">Dare to be different.</p>
+      <button id="skip" type="button">Skip</button>
+    </div>
     <div class="deck">
       <div class="pitch">
         <p class="hook">Got an idea everyone calls crazy? Bring it.</p>
@@ -89,7 +99,7 @@
   </div>
 </section>
 
-<!-- These three sections pin to the screen and move sideways as you scroll (js/tracks.js) -->
+<!-- The events and the lineup pin to the screen and move sideways as you scroll (js/tracks.js) -->
 <section class="run road" id="events" data-tone="yellow">
   <div class="run-pin">
     <div class="run-head">
@@ -112,13 +122,18 @@
   </div>
 </section>
 
-<section class="run past" id="speakers" data-tone="white">
-  <div class="run-pin">
-    <div class="run-head">
-      <p class="section-index">05 / Past Speakers</p>
-      <h2>They have spoken here</h2>
+<section class="past" id="speakers" data-tone="white">
+  <div class="past-head">
+    <p class="section-index">05 / Past Speakers</p>
+    <h2>They have spoken here</h2>
+  </div>
+  <ul class="past-row" id="past" tabindex="0" aria-label="Past speakers"></ul>
+  <div class="past-nav">
+    <p id="past-at" aria-live="polite"></p>
+    <div class="arrows">
+      <button type="button" id="past-prev" aria-label="Previous speakers" aria-controls="past"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="past-next" aria-label="More speakers" aria-controls="past"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
     </div>
-    <div class="run-view"><ul class="run-track" id="past"></ul></div>
   </div>
 </section>
 
@@ -249,18 +264,20 @@
     <form method="dialog"><button class="btn line" type="submit">Close</button></form>
   </div>
 </dialog>
-<script src="js/content.js?v=27dec11"></script>
+<script src="js/content.js?v=28dec2"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
-<script src="js/arcade.js?v=27dec11"></script>
-<script src="js/tracks.js?v=27dec27"></script>
-<script src="js/main.js?v=27dec11"></script>
-<script src="js/studio.js?v=27dec11"></script>
-<script src="js/wake.js?v=27dec11"></script>
+<script src="js/arcade.js?v=28dec2"></script>
+<script src="js/tracks.js?v=28dec2"></script>
+<script src="js/main.js?v=28dec2"></script>
+<script src="js/studio.js?v=28dec2"></script>
+<script src="js/wake.js?v=28dec2"></script>
 <script src="vendor/three.min.js" defer></script>
-<script src="js/launch.js?v=27dec11" defer></script>
-<script src="js/scenes.js?v=27dec11" defer></script>
-<script src="js/hero-globe.js?v=27dec11" defer></script>
+<script src="js/craft.js?v=28dec2" defer></script>
+<script src="js/launch.js?v=28dec2" defer></script>
+<script src="js/voyage.js?v=28dec2" defer></script>
+<script src="js/scenes.js?v=28dec2" defer></script>
+<script src="js/hero-globe.js?v=28dec2" defer></script>
 </body>
 </html>
